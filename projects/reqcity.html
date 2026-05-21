@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT 1: Page <title> — format "Project Title — Vinayak Khade" -->
+  <title>ReqCity — 3D City Visualization for System Requirements Verification — Vinayak Khade</title>
+
+  <!-- EDIT 2: Meta description — one-sentence summary for SEO and link previews -->
+  <meta name="description" content="A 3D city-metaphor visualization with an NLP pipeline grounded in 42 INCOSE rules is designed to enable efficient verification of system requirements against ISO/IEC/IEEE 29148.">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <a href="/projects.html" class="back-link">Back to all projects</a>
+
+    <div class="project-page-header">
+
+      <!-- EDIT 3: Project title (h1) — exactly matches the title in app.js -->
+      <h1 class="project-page-title">ReqCity — 3D City Visualization for System Requirements Verification</h1>
+
+      <!-- EDIT 4: Tag row.
+           Domain chips (terracotta solid) come first, then a divider, then
+           function chips (cream outline). Use the same chip labels as on
+           the Projects index page. -->
+      <div class="project-page-tags">
+        <span class="tag domain">Software Systems &amp; Visualization</span>
+        <span class="tag domain">Applied ML/AI</span>
+        <span class="tag-divider"></span>
+        <span class="tag">NLP &amp; Text Analytics</span>
+        <span class="tag">Reasoning &amp; Decision Support</span>
+        <span class="tag">Data Pipelines &amp; Visualization</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         AUTO-PLAY CAROUSEL
+         For projects with multiple figures. Number of <div class="carousel-slide">
+         elements must equal number of dot buttons must equal number of
+         entries in the JS `captions` array at the bottom of this file.
+         For projects with ONE figure: keep one slide, delete the others,
+         delete the prev/next buttons and dots row entirely, and the
+         JS at the bottom can be deleted too.
+         ════════════════════════════════════════════════════════════════ -->
+    <section class="carousel" id="figCarousel"
+             aria-roledescription="carousel" aria-label="Project figures">
+
+      <div class="carousel-viewport">
+
+        <!-- EDIT 5a: First figure path + alt text -->
+        <div class="carousel-slide active" data-slide="0"
+             role="group" aria-roledescription="slide" aria-label="1 of N">
+          <img src="/assets/projects/reqcity/Framework.png"
+               alt="ReqCity Development Framework. ReqCity pairs a spaCy NLP pipeline that evaluates each requirement against 42 INCOSE-derived rules with a 3D city visualization that encodes verification outcomes, requirement structure, and need-traceability into a single interactive view.">
+        </div>
+
+        <!-- EDIT 5b: Second figure -->
+        <div class="carousel-slide" data-slide="1"
+             role="group" aria-roledescription="slide" aria-label="2 of N">
+          <img src="/assets/projects/reqcity/Fig2.png"
+               alt="NLP pipeline and city visualization.">
+        </div>
+
+        <!-- EDIT 5c: Third figure (delete this whole block if you only have 2 figures) -->
+        <div class="carousel-slide" data-slide="2"
+             role="group" aria-roledescription="slide" aria-label="3 of N">
+          <img src="/assets/projects/reqcity/Results.png"
+               alt="User study outcomes. 26 participants verified subsets of the NYC Connected Vehicle Pilot Deployment specification using ReqCity, an Excel-based baseline, and a graph-based baseline. ReqCity reviewers achieved 9% higher accuracy and 29% lower completion time (p = 0.007).">
+        </div>
+
+      </div>
+
+      <!-- EDIT 6: First caption (must match the slide visible on page load,
+           which is the slide with class "active" above) -->
+      <p class="carousel-caption" id="figCaption" aria-live="polite">
+        <strong>ReqCity Development Framework.</strong> ReqCity pairs a spaCy NLP pipeline that evaluates each requirement against 42 INCOSE-derived rules with a 3D city visualization that encodes verification outcomes, requirement structure, and need-traceability into a single interactive view.
+      </p>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" id="figPrev" aria-label="Previous figure">Prev</button>
+        <div class="carousel-dots" role="tablist">
+          <!-- EDIT 7: One dot button per slide. Update aria-labels too. -->
+          <button type="button" class="carousel-dot active" data-target="0" aria-label="Figure 1: ReqCity Development Framework"></button>
+          <button type="button" class="carousel-dot" data-target="1" aria-label="Figure 2: NLP pipeline and city visualization"></button>
+          <button type="button" class="carousel-dot" data-target="2" aria-label="Figure 3: User study outcomes"></button>
+        </div>
+        <button type="button" class="carousel-btn" id="figNext" aria-label="Next figure">Next</button>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         NARRATIVE — 3 paragraphs maximum
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-narrative">
+
+      <!-- EDIT 8: Paragraph 1 — problem + contribution -->
+      <p>
+        Verifying system requirements against the ISO/IEC/IEEE 29148:2018 standard; checking that each requirement is unambiguous, complete, verifiable, traceable to a 
+        stakeholder need, and free of contradictions with other requirements; is a foundational step in any engineered system, but in practice it remains a manual, 
+        error-prone process that scales poorly with specification size. A 400-requirement specification typically takes a trained reviewer days to verify by hand against 
+        the standard's characteristics; the cost compounds when requirements change and verification must be repeated. This work introduces ReqCity, a tool that automates 
+        the verification mechanics and surfaces the results through an interactive 3D visualization, letting reviewers see verification status, requirement structure, and 
+        traceability relationships simultaneously rather than reading through tables.
+      </p>
+
+      <!-- EDIT 9: Paragraph 2 — methodology -->
+      <p>
+        The system has two paired components. A natural-language-processing pipeline built in spaCy evaluates each requirement against 42 rules derived from INCOSE guidelines 
+        that operationalize the 29148 characteristics; checking for ambiguous quantifiers, missing rationale, undefined acronyms, and a dozen other failure modes; and 
+        computes three traceability matrices: requirement-to-characteristic, requirement-to-rule, and requirement-to-need. The verification outputs feed a 3D city visualization 
+        built in Unreal Engine 4, where the specification structure is encoded as an interactive cityscape: districts represent requirement categories, buildings represent 
+        individual requirements, building height encodes rule-compliance scores, and visual links between buildings and a "needs layer" surface stakeholder-need traceability. 
+        Selecting a building illuminates its source need and any related requirements, making it possible to investigate why a specific requirement failed verification without 
+        leaving the visual context.
+      </p>
+
+      <!-- EDIT 10: Paragraph 3 — results + significance -->
+      <p>
+        ReqCity was validated on the NYC Connected Vehicle Pilot Deployment System Requirements Specification: 395 requirements traced to 31 stakeholder needs across 23,852 
+        visual artifacts, and evaluated against Excel-based and graph-based baseline approaches in a controlled user study with 26 participants. Reviewers using ReqCity 
+        achieved 9% higher verification accuracy and 29% faster completion time (p = 0.007) compared to the baselines. The work was listed as a tranformative entry in 
+        the <a href = 'https://ncms.org/wp-content/uploads/2024/11/2024_DTC_book_241121_FINAL_WEB.pdf#page=17.07'>Army Digital Tranformation Challenge 2024</a> by NCMS. 
+        Beyond the headline metrics, the user study surfaced a more general observation: combining a rigorous backend (NLP rule-checking) with a spatial frontend 
+        (the city metaphor) lets reviewers exploit both analytical and visual reasoning, which neither tables nor graphs alone enable.
+      </p>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         SKILLS DEMONSTRATED — 3 to 4 tight clusters
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-skills">
+      <span class="project-skills-label">Skills demonstrated</span>
+      <!-- EDIT 11: Skills block — each cluster as <strong>Label:</strong> items -->
+      <div class="project-skills-list">
+        <strong>NLP:</strong>  spaCy pipeline, 42 INCOSE-derived rules, traceability matrices &nbsp;·&nbsp;
+        <strong>Software Systems &amp; Visualization:</strong> systems engineering requirements, requirement-to-need traceability, large-specification verification, ISO/IEC/IEEE 29148:2018 compliance, Unreal Engine 4, city metaphor design, multi-attribute visual encoding, scene-graph interaction &nbsp;·&nbsp;
+        <strong>Research:</strong> controlled user study (26 participants, ANOVA), mixed-methods evaluation, A/B testing
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CAROUSEL SCRIPT
+     For projects with one figure: delete this <script> block entirely
+     AND delete the prev/next/dot controls inside <section class="carousel">.
+     ════════════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  const carousel = document.getElementById('figCarousel');
+  if (!carousel) return;
+
+  // EDIT 12: Captions array — ONE caption per slide, in order.
+  // First caption MUST match the <p class="carousel-caption"> markup above
+  // (since that's what shows on page load before the script runs).
+  // Use \' for apostrophes inside the strings. HTML tags inside strings
+  // (like <strong>) are allowed and will render.
+  const captions = [
+    '<strong>ReqCity Development Framework.</strong> ReqCity pairs a spaCy NLP pipeline that evaluates each requirement against 42 INCOSE-derived rules with a 3D city visualization that encodes verification outcomes, requirement structure, and need-traceability into a single interactive view.',
+    '<strong>NLP Pipeline & ReqCity Views.</strong> Top:the NLP pipeline for requirements evalucation. Bottom: (a) Zoomed out system (city) view, (b) zoomed in section (city block)view, (c) Focused view of a particular requirement (building).',
+    '<strong>Outcomes of User Study.</strong> 26 participants verified subsets of the NYC Connected Vehicle Pilot Deployment specification using ReqCity, an Excel-based baseline, and a graph-based baseline. ReqCity reviewers achieved 9% higher accuracy and 29% lower completion time (p = 0.007).'
+  ];
+
+  const slides   = carousel.querySelectorAll('.carousel-slide');
+  const dots     = carousel.querySelectorAll('.carousel-dot');
+  const caption  = document.getElementById('figCaption');
+  const btnPrev  = document.getElementById('figPrev');
+  const btnNext  = document.getElementById('figNext');
+
+  const SLIDE_COUNT = slides.length;
+  const ROTATION_MS = 6000;
+  let current = 0;
+  let timerId = null;
+  let isPaused = false;
+
+  function show(i) {
+    current = ((i % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+    caption.innerHTML = captions[current];
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  function startTimer() {
+    stopTimer();
+    if (!isPaused) timerId = setInterval(next, ROTATION_MS);
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  // Manual controls reset the auto-play clock
+  btnNext.addEventListener('click', () => { next(); startTimer(); });
+  btnPrev.addEventListener('click', () => { prev(); startTimer(); });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => { show(idx); startTimer(); });
+  });
+
+  // Pause on hover so the reader can study a figure
+  carousel.addEventListener('mouseenter', () => { isPaused = true;  stopTimer(); });
+  carousel.addEventListener('mouseleave', () => { isPaused = false; startTimer(); });
+
+  // Pause when the page is in a background tab
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer(); else startTimer();
+  });
+
+  show(0);
+  startTimer();
+})();
+</script>
+
+</body>
+</html>

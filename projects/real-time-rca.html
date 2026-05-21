@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT 1: Page <title> — format "Project Title — Vinayak Khade" -->
+  <title>Multi-modal Real-Time Defect Identification & RCA System — Vinayak Khade</title>
+
+  <!-- EDIT 2: Meta description — one-sentence summary for SEO and link previews -->
+  <meta name="description" content="Architecting a closed-loop monitoring system, from custom sensor instrumentation and edge DAQ pipelines to live multi-modal fusion with a process knowledge graph, for physics-grounded defect detection and source identification during printing.">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <a href="/projects.html" class="back-link">Back to all projects</a>
+
+    <div class="project-page-header">
+
+      <!-- EDIT 3: Project title (h1) — exactly matches the title in app.js -->
+      <h1 class="project-page-title">Multi-modal Real-Time Defect Identification & RCA System</h1>
+
+      <!-- EDIT 4: Tag row.
+           Domain chips (terracotta solid) come first, then a divider, then
+           function chips (cream outline). Use the same chip labels as on
+           the Projects index page. -->
+      <div class="project-page-tags">
+        <span class="tag domain">Manufacturing</span>
+        <span class="tag domain">Applied ML/AI</span>
+        <span class="tag domain">Automation & Mechatronics</span>
+        <span class="tag-divider"></span>
+        <span class="tag">Additive Manufacturing</span>
+        <span class="tag">Sensing &amp; Instrumentation</span>
+        <span class="tag">Reasoning &amp; Decision Support</span>
+        <span class="tag">Real-time Systems &amp; Edge Computing</span>
+        <span class="tag">Process Optimization &amp; DoE</span>
+        <span class="tag">Data Pipelines &amp; Visualization</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         AUTO-PLAY CAROUSEL
+         For projects with multiple figures. Number of <div class="carousel-slide">
+         elements must equal number of dot buttons must equal number of
+         entries in the JS `captions` array at the bottom of this file.
+         For projects with ONE figure: keep one slide, delete the others,
+         delete the prev/next buttons and dots row entirely, and the
+         JS at the bottom can be deleted too.
+         ════════════════════════════════════════════════════════════════ -->
+    <section class="carousel" id="figCarousel"
+             aria-roledescription="carousel" aria-label="Project figures">
+
+      <div class="carousel-viewport">
+
+        <!-- EDIT 5a: First figure path + alt text -->
+        <div class="carousel-slide active" data-slide="0"
+             role="group" aria-roledescription="slide" aria-label="1 of N">
+          <img src="/assets/projects/realtime-multimodal-rca/Picture1.png"
+               alt="What exists physically: Modix printer + custom sensor mounts + Pi 5 controller + data flow.">
+        </div>
+
+        <!-- EDIT 5b: Second figure -->
+        <div class="carousel-slide" data-slide="1"
+             role="group" aria-roledescription="slide" aria-label="2 of N">
+          <img src="/assets/projects/realtime-multimodal-rca/realtime_framework.png"
+               alt="What the full closed-loop system will do: live sensor fusion with the process knowledge-based defect attribution back to operators.">
+        </div>
+
+        <!-- EDIT 5c: Third figure (delete this whole block if you only have 2 figures) -->
+         <!--
+        <div class="carousel-slide" data-slide="2"
+             role="group" aria-roledescription="slide" aria-label="3 of N">
+          <img src="/assets/projects/mstfn/Picture2.png"
+               alt="What an operator actually sees: IMU/camera streams in a live UI with feedback and control affordances">
+        </div> -->
+
+      </div>
+
+      <!-- EDIT 6: First caption (must match the slide visible on page load,
+           which is the slide with class "active" above) -->
+      <p class="carousel-caption" id="figCaption" aria-live="polite">
+        <strong>MSTFN architecture.</strong> The Multi-Scale Temporal Fusion Network processes firmware data streams (toolpath coordinates, extrusion rate, print speed, temperatures) through parallel convolutional branches at multiple time horizons, fuses them via a bidirectional LSTM, and routes the result through adaptive attention before the binary anomaly-detection head.
+      </p>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" id="figPrev" aria-label="Previous figure">Prev</button>
+        <div class="carousel-dots" role="tablist">
+          <!-- EDIT 7: One dot button per slide. Update aria-labels too. -->
+          <button type="button" class="carousel-dot active" data-target="0" aria-label="Figure 1: Retrofitted instrumentation"></button>
+          <button type="button" class="carousel-dot" data-target="1" aria-label="Figure 2: Multi-modal Real-time Framework"></button>
+          <!-- <button type="button" class="carousel-dot" data-target="2" aria-label="Figure 3: Real-time Dashboard"></button> -->
+        </div>
+        <button type="button" class="carousel-btn" id="figNext" aria-label="Next figure">Next</button>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         NARRATIVE — 3 paragraphs maximum
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-narrative">
+
+      <!-- EDIT 8: Paragraph 1 — problem + contribution -->
+      <p>
+        Real-time process monitoring in additive manufacturing is most useful when it goes beyond detection; 
+        when it can attribute a defect to its physical source (a vibration anomaly, a thermal excursion, a nozzle behavior) 
+        and present that attribution to an operator quickly enough to intervene before the print is lost. 
+        Achieving this requires three pieces working together: instrumented data acquisition rich enough to 
+        capture multiple defect-source modalities, a reasoning layer that connects raw signals to known 
+        process-physics relationships, and an interface that surfaces actionable information rather than 
+        raw sensor traces. This work develops that combined system, with the goal of closing the loop between 
+        sensing, attribution, and operator response during a live print.
+      </p>
+
+      <!-- EDIT 9: Paragraph 2 — methodology -->
+      <p>
+        The hardware layer is a non-intrusive sensor retrofit deployed on a Modix Big-Meter FDM machine. 
+        Custom-fabricated mounts hold an IMU array (accelerometer, gyroscope, magnetometer at 100–833 Hz) on the 
+        printhead, bed plate, and printer frame; a vision camera at 30 fps mounted to the printhead, and the printer's 
+        existing thermal and motion telemetry, all routed to a Raspberry Pi 5 that handles synchronization, 
+        preprocessing, and edge-side model execution independent of the printer's mainboard. 
+        The reasoning layer fuses the live multi-modal streams with the process knowledge graph <!--from the 
+        dissertation's <a href="/projects/feasibility-kg.html">Tier-1 work</a>: -->rather than flagging an 
+        anomaly as a generic "defect," the system queries the KG to attribute the detected pattern to a 
+        specific physical source (e.g., <em>excessive nozzle-axis vibration consistent with under-extrusion → 
+        check filament path</em>). A central design constraint of the fusion layer is modularity: each sensor 
+        modality has its own encoder, and the fusion mechanism is built to add, remove, or substitute modalities 
+        without retraining the rest of the system — letting the framework adapt as instrumentation evolves or as the same architecture is deployed on machines with different sensor sets. The interface layer is a web-based dashboard that streams live IMU and camera 
+        feeds, surfaces real-time defect alerts with their attributed source, and shows control affordances for 
+        the operator to pause, override, or adjust the print.
+      </p>
+
+      <!-- EDIT 10: Paragraph 3 — results + significance -->
+      <p>
+        The instrumentation and dashboard layers are deployed and operating; the multi-modal fusion and KG-driven 
+        attribution layer is the current development focus, building on the 
+        <a href="/projects/sensor-free.html">sensor-free defect detection</a> work and the published process 
+        ontology from the <a href="/projects/feasibility-kg.html">Feasibility framework</a>. Together, the three layers form a closed-loop monitoring system that grounds real-time decisions in formalized process 
+        knowledge rather than treating each defect as an isolated event. The modular sensor-fusion design means 
+        the same architecture can be redeployed on machines with different instrumentation packages and on 
+        adjacent AM processes, making the framework portable beyond the specific Modix testbed.
+      </p>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         SKILLS DEMONSTRATED — 3 to 4 tight clusters
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-skills">
+      <span class="project-skills-label">Skills demonstrated</span>
+      <!-- EDIT 11: Skills block — each cluster as <strong>Label:</strong> items -->
+      <div class="project-skills-list">
+        <strong>Hardware & instrumentation:</strong> sensor mounts, IMU integration, vision camera deployment, Raspberry Pi 5 edge pipeline &nbsp;·&nbsp;
+        <strong>Multi-modal sensing & fusion:</strong> modular sensor-fusion architecture, modality-specific encoders, real-time multi-modal data acquisition &nbsp;·&nbsp;
+        <strong>Reasoning & decision systems:</strong> knowledge-graph integration, defect-source attribution, closed-loop feedback &nbsp;·&nbsp;
+        <strong>Software:</strong> real-time dashboard, web-based UI, edge–cloud architecture
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CAROUSEL SCRIPT
+     For projects with one figure: delete this <script> block entirely
+     AND delete the prev/next/dot controls inside <section class="carousel">.
+     ════════════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  const carousel = document.getElementById('figCarousel');
+  if (!carousel) return;
+
+  // EDIT 12: Captions array — ONE caption per slide, in order.
+  // First caption MUST match the <p class="carousel-caption"> markup above
+  // (since that's what shows on page load before the script runs).
+  // Use \' for apostrophes inside the strings. HTML tags inside strings
+  // (like <strong>) are allowed and will render.
+  const captions = [
+    '<strong>Retrofitted instrumentation.</strong> What exists physically: Modix printer + custom sensor mounts + Pi 5 controller + data flow.',
+    '<strong>Multi-modal Real-time Framework.</strong> What the full closed-loop system will do: live sensor fusion with the process knowledge-based defect attribution back to operators.',
+    /* '<strong>Real-time Dashboard.</strong> What an operator actually sees: IMU/camera streams in a live UI with feedback and control affordances.' */
+  ];
+
+  const slides   = carousel.querySelectorAll('.carousel-slide');
+  const dots     = carousel.querySelectorAll('.carousel-dot');
+  const caption  = document.getElementById('figCaption');
+  const btnPrev  = document.getElementById('figPrev');
+  const btnNext  = document.getElementById('figNext');
+
+  const SLIDE_COUNT = slides.length;
+  const ROTATION_MS = 6000;
+  let current = 0;
+  let timerId = null;
+  let isPaused = false;
+
+  function show(i) {
+    current = ((i % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+    caption.innerHTML = captions[current];
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  function startTimer() {
+    stopTimer();
+    if (!isPaused) timerId = setInterval(next, ROTATION_MS);
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  // Manual controls reset the auto-play clock
+  btnNext.addEventListener('click', () => { next(); startTimer(); });
+  btnPrev.addEventListener('click', () => { prev(); startTimer(); });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => { show(idx); startTimer(); });
+  });
+
+  // Pause on hover so the reader can study a figure
+  carousel.addEventListener('mouseenter', () => { isPaused = true;  stopTimer(); });
+  carousel.addEventListener('mouseleave', () => { isPaused = false; startTimer(); });
+
+  // Pause when the page is in a background tab
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer(); else startTimer();
+  });
+
+  show(0);
+  startTimer();
+})();
+</script>
+
+</body>
+</html>

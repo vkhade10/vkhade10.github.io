@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT 1: Page <title> — format "Project Title — Vinayak Khade" -->
+  <title>Sensor-Free Defect Detection using Machine-Intrinsic Data — Vinayak Khade</title>
+
+  <!-- EDIT 2: Meta description — one-sentence summary for SEO and link previews -->
+  <meta name="description" content="A sensor-free real-time defect detection approach for fused deposition modeling using only machine-intrinsic firmware data, combining the MSTFN architecture with time-series augmentation and its cascaded CasMSAN extension for defect classification.">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <a href="/projects.html" class="back-link">Back to all projects</a>
+
+    <div class="project-page-header">
+
+      <!-- EDIT 3: Project title (h1) — exactly matches the title in app.js -->
+      <h1 class="project-page-title">Sensor-Free Defect Detection using Machine-Intrinsic Data</h1>
+
+      <!-- EDIT 4: Tag row.
+           Domain chips (terracotta solid) come first, then a divider, then
+           function chips (cream outline). Use the same chip labels as on
+           the Projects index page. -->
+      <div class="project-page-tags">
+        <span class="tag domain">Manufacturing</span>
+        <span class="tag domain">Applied ML/AI</span>
+        <span class="tag-divider"></span>
+        <span class="tag">Additive Manufacturing</span>
+        <span class="tag">Inference &amp; Prediction</span>
+        <span class="tag">Real-time Systems &amp; Edge Computing</span>
+        <span class="tag">Research &amp; Experimentation</span>
+        <span class="tag">Data Pipelines &amp; Visualization</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         AUTO-PLAY CAROUSEL
+         For projects with multiple figures. Number of <div class="carousel-slide">
+         elements must equal number of dot buttons must equal number of
+         entries in the JS `captions` array at the bottom of this file.
+         For projects with ONE figure: keep one slide, delete the others,
+         delete the prev/next buttons and dots row entirely, and the
+         JS at the bottom can be deleted too.
+         ════════════════════════════════════════════════════════════════ -->
+    <section class="carousel" id="figCarousel"
+             aria-roledescription="carousel" aria-label="Project figures">
+
+      <div class="carousel-viewport">
+
+        <!-- EDIT 5a: First figure path + alt text -->
+        <div class="carousel-slide active" data-slide="0"
+             role="group" aria-roledescription="slide" aria-label="1 of N">
+          <img src="/assets/projects/mstfn/MSTFN.png"
+               alt="Methodology overview: the defect detection in manufacturing often suffers from class imbalance and limited labeled data, 
+               to mitigate these challenges, three different data augmentation techniques are explored for a sensor-free approach using machine-intrinsic data.">
+        </div>
+
+        <!-- EDIT 5b: Second figure -->
+        <div class="carousel-slide" data-slide="1"
+             role="group" aria-roledescription="slide" aria-label="2 of N">
+          <img src="/assets/projects/mstfn/Experimentation and Data Collection.png"
+               alt="16 Design of Experiments using Taguchi method were conducted to generate a set of runs with varying defect types and severities, 
+               and various machine-intrinsic features were extracted and labeled using semi-automatic methods.">
+        </div>
+
+        <!-- EDIT 5c: Third figure (delete this whole block if you only have 2 figures) -->
+        <div class="carousel-slide" data-slide="2"
+             role="group" aria-roledescription="slide" aria-label="3 of N">
+          <img src="/assets/projects/mstfn/Picture2.png"
+               alt="Cascaded architecture: first sub-network performs binary anomaly detection, flagged windows pass to the second sub-network for multi-class defect classification.">
+        </div>
+
+      </div>
+
+      <!-- EDIT 6: First caption (must match the slide visible on page load,
+           which is the slide with class "active" above) -->
+      <p class="carousel-caption" id="figCaption" aria-live="polite">
+        <strong>MSTFN architecture.</strong> The Multi-Scale Temporal Fusion Network processes firmware data streams (toolpath coordinates, extrusion rate, print speed, temperatures) through parallel convolutional branches at multiple time horizons, fuses them via a bidirectional LSTM, and routes the result through adaptive attention before the binary anomaly-detection head.
+      </p>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" id="figPrev" aria-label="Previous figure">Prev</button>
+        <div class="carousel-dots" role="tablist">
+          <!-- EDIT 7: One dot button per slide. Update aria-labels too. -->
+          <button type="button" class="carousel-dot active" data-target="0" aria-label="Figure 1: Data Augmentation Methodology"></button>
+          <button type="button" class="carousel-dot" data-target="1" aria-label="Figure 2: Data Collection and Experimentation"></button>
+          <button type="button" class="carousel-dot" data-target="2" aria-label="Figure 3: Cascaded Defect Classification"></button>
+        </div>
+        <button type="button" class="carousel-btn" id="figNext" aria-label="Next figure">Next</button>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         NARRATIVE — 3 paragraphs maximum
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-narrative">
+
+      <!-- EDIT 8: Paragraph 1 — problem + contribution -->
+      <p>
+        Real-time defect detection in fused deposition modeling typically relies on external sensors: cameras, accelerometers, acoustic microphones — that add hardware cost, calibration overhead, and 
+        integration complexity to every machine being monitored. The data needed to detect many common FDM defects is already streaming inside the printer firmware: toolpath coordinates, extrusion rates, print speed, 
+        nozzle and bed temperatures. This work proposes a sensor-free monitoring approach that uses only these machine-intrinsic data streams, lowering the barrier to deploying real-time defect detection across heterogeneous machine fleets.
+      </p>
+
+      <!-- EDIT 9: Paragraph 2 — methodology -->
+      <p>
+        The research progressed through two sequential studies. The first study focused on the binary anomaly detection task: given firmware data alone, can a model reliably distinguish defective from non-defective process windows? 
+        Because real-world FDM defect data is severely imbalanced, the central question was <em>which</em> time-series augmentation strategy is most effective at recovering minority-class performance. 
+        Three approaches were systematically benchmarked: <strong>SMOTE-TS, TimeGAN, and temporal perturbation</strong>, applied to a Multi-Scale Temporal Fusion Network (<strong>MSTFN</strong>), an LSTM-based architecture that captures 
+        defect signatures at multiple time horizons in the firmware data. The second study built on these findings to push performance further and extend the scope to a second task: classifying defects by type once detected. 
+        This produced <strong>CasMSAN</strong>, a cascaded multi-scale attention network in which the first sub-network performs binary anomaly detection on the full data stream and only flagged windows pass to a second sub-network for defect-type classification. 
+        Both sub-networks share a unified architecture combining multi-scale convolutional feature extraction, bidirectional LSTM temporal modeling, and adaptive attention, implemented in <strong>PyTorch</strong>.
+      </p>
+
+      <!-- EDIT 10: Paragraph 3 — results + significance -->
+      <p>
+        The first study found that SMOTE-TS paired with MSTFN delivered the largest gain on binary anomaly detection, raising Matthews Correlation Coefficient from 54.2% to 67.3% on unseen test runs and establishing time-series-aware oversampling 
+        as the most effective strategy for this data regime. The second study showed that the cascaded CasMSAN architecture, built on these augmentation findings, improved overall classification accuracy by 11% over baseline architectures 
+        while extending the system to multi-class defect classification across under-extrusion, warping, and layer-shift categories. Together, the two studies demonstrate that machine-intrinsic data, already available on the controller, 
+        can support both real-time defect detection and classification without retrofitted sensing hardware, lowering the barrier to deployment across heterogeneous machine fleets.
+      </p>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         SKILLS DEMONSTRATED — 3 to 4 tight clusters
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-skills">
+      <span class="project-skills-label">Skills demonstrated</span>
+      <!-- EDIT 11: Skills block — each cluster as <strong>Label:</strong> items -->
+      <div class="project-skills-list">
+        <strong>Deep learning:</strong> MSTFN, CasMSAN, multi-scale CNN, bidirectional LSTM, attention mechanisms, PyTorch &nbsp;·&nbsp;
+        <strong>Time-series &amp; data:</strong> SMOTE-TS, TimeGAN, temporal perturbation, class-imbalance handling, MCC evaluation &nbsp;·&nbsp;
+        <strong>AM domain:</strong> FDM firmware data streams, multi-class defect taxonomy, machine-intrinsic monitoring &nbsp;·&nbsp;
+        <strong>Research:</strong> comparative architecture benchmarking, end-to-end pipeline development, DoE experimentation, data collection and labeling
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CAROUSEL SCRIPT
+     For projects with one figure: delete this <script> block entirely
+     AND delete the prev/next/dot controls inside <section class="carousel">.
+     ════════════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  const carousel = document.getElementById('figCarousel');
+  if (!carousel) return;
+
+  // EDIT 12: Captions array — ONE caption per slide, in order.
+  // First caption MUST match the <p class="carousel-caption"> markup above
+  // (since that's what shows on page load before the script runs).
+  // Use \' for apostrophes inside the strings. HTML tags inside strings
+  // (like <strong>) are allowed and will render.
+  const captions = [
+    '<strong>Data Augmentation Methodology.</strong> The defect detection in manufacturing often suffers from class imbalance and limited labeled data, to mitigate these challenges, three different data augmentation techniques are explored for a sensor-free approach using machine-intrinsic data.',
+    '<strong>Data Collection and Experimentation.</strong> Sixteen Design of Experiments using Taguchi method were conducted to generate a set of runs with varying defect types and severities, and various machine-intrinsic features were extracted and labeled using semi-automatic methods.',
+    '<strong>Cascaded Defect Classification.</strong> The second study\'s cascaded architecture decouples detection from classification: the first sub-network performs binary anomaly detection on the full data stream, and only flagged windows pass to the second sub-network for defect-type classification. Both stages share a unified MSAN backbone.'
+  ];
+
+  const slides   = carousel.querySelectorAll('.carousel-slide');
+  const dots     = carousel.querySelectorAll('.carousel-dot');
+  const caption  = document.getElementById('figCaption');
+  const btnPrev  = document.getElementById('figPrev');
+  const btnNext  = document.getElementById('figNext');
+
+  const SLIDE_COUNT = slides.length;
+  const ROTATION_MS = 6000;
+  let current = 0;
+  let timerId = null;
+  let isPaused = false;
+
+  function show(i) {
+    current = ((i % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+    caption.innerHTML = captions[current];
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  function startTimer() {
+    stopTimer();
+    if (!isPaused) timerId = setInterval(next, ROTATION_MS);
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  // Manual controls reset the auto-play clock
+  btnNext.addEventListener('click', () => { next(); startTimer(); });
+  btnPrev.addEventListener('click', () => { prev(); startTimer(); });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => { show(idx); startTimer(); });
+  });
+
+  // Pause on hover so the reader can study a figure
+  carousel.addEventListener('mouseenter', () => { isPaused = true;  stopTimer(); });
+  carousel.addEventListener('mouseleave', () => { isPaused = false; startTimer(); });
+
+  // Pause when the page is in a background tab
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer(); else startTimer();
+  });
+
+  show(0);
+  startTimer();
+})();
+</script>
+
+</body>
+</html>

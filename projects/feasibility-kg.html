@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AM Feasibility & Decision-Support System — Vinayak Khade</title>
+  <meta name="description" content="A knowledge-graph-driven feasibility framework for Fused Deposition Modeling, combining an OWL/SHACL/SPARQL ontology, an NLP pipeline for term extraction from ISO/ASTM 52900, and a web-based decision tool.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <a href="/projects.html" class="back-link">Back to all projects</a>
+
+    <div class="project-page-header">
+      <h1 class="project-page-title">AM Feasibility &amp; Decision-Support System</h1>
+      <div class="project-page-tags">
+        <span class="tag domain">Manufacturing</span>
+        <span class="tag domain">Applied ML/AI</span>
+        <span class="tag domain">Software Systems &amp; Visualization</span>
+        <span class="tag-divider"></span>
+        <span class="tag">Additive Manufacturing</span>
+        <span class="tag">Reasoning &amp; Decision Support</span>
+        <span class="tag">NLP &amp; Text Analytics</span>
+        <span class="tag">Data Pipelines &amp; Visualization</span>
+      </div>
+    </div>
+
+    <!-- AUTO-PLAY CAROUSEL ─────────────────────────────────────── -->
+    <section class="carousel" id="figCarousel"
+             aria-roledescription="carousel" aria-label="Project figures">
+
+      <div class="carousel-viewport">
+
+        <div class="carousel-slide active" data-slide="0"
+             role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <img src="/assets/projects/feasibility-kg/01-overview.png"
+               alt="The FDM Process Knowledge Base sits between the design stage and process planning, evaluating each print-job specification before slicing.">
+        </div>
+
+        <div class="carousel-slide" data-slide="1"
+             role="group" aria-roledescription="slide" aria-label="2 of 3">
+          <img src="/assets/projects/feasibility-kg/02-methodology.png"
+               alt="Three-layer methodology: ontology development via NLP, knowledge graph construction with NER and consistency checks, and feasibility assessment via SPARQL query and dashboard.">
+        </div>
+
+        <div class="carousel-slide" data-slide="2"
+             role="group" aria-roledescription="slide" aria-label="3 of 3">
+          <img src="/assets/projects/feasibility-kg/03-results.png"
+               alt="Web dashboard screenshots: print specification form on the left, feasibility assessment output on the right showing three failed checks for PPS-CF on Bambu Lab A1.">
+        </div>
+
+      </div>
+
+      <p class="carousel-caption" id="figCaption" aria-live="polite">
+        <strong>System overview.</strong> The FDM Process Knowledge Base sits between the design stage and process planning, evaluating each print-job specification against captured process knowledge, design guidelines, and machine &amp; material constraints before G-code is generated.
+      </p>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" id="figPrev" aria-label="Previous figure">Prev</button>
+        <div class="carousel-dots" role="tablist">
+          <button type="button" class="carousel-dot active" data-target="0" aria-label="Figure 1: System overview"></button>
+          <button type="button" class="carousel-dot" data-target="1" aria-label="Figure 2: Methodology pipeline"></button>
+          <button type="button" class="carousel-dot" data-target="2" aria-label="Figure 3: Live tool case study"></button>
+        </div>
+        <button type="button" class="carousel-btn" id="figNext" aria-label="Next figure">Next</button>
+      </div>
+
+    </section>
+
+    <div class="project-narrative">
+
+      <p>
+        Fused deposition modeling is widely adopted because it is cheap and flexible, but its process planning remains 
+        largely manual and is decided by domain expertise and trial-and-error, leading to print failures, wasted material, and rework. 
+        This work introduces a knowledge-driven framework that formalizes FDM process knowledge and reasons over it to 
+        verify the feasibility of a print specification before slicing, catching infeasible combinations at the earliest 
+        stage of the workflow to aid in process planning and decision-making.
+      </p>
+
+      <p>
+        The framework is built in three layers. An NLP pipeline in <strong>spaCy</strong> automates ontology population 
+        from authoritative AM sources (ISO/ASTM 52900, handbooks, datasheets), using POS tagging, regex-based 
+        unit-quantity extraction, named-entity recognition, and cosine-similarity matching with a 90% fuzzy-match 
+        threshold. The extracted relationships are formalized as an <strong>OWL</strong> ontology (authored in <strong>Protégé</strong>, 
+        constructed programmatically with <strong>RDFLib</strong>), with <strong>SHACL</strong> constraints 
+        and a <strong>SHACL + SPARQL</strong> hybrid reasoning layer encoding cross-entity feasibility rules. 
+        A <strong>REST service</strong> exposes the knowledge graph through a web dashboard where users submit a 
+        print specification and receive dimension-by-dimension feasibility feedback with human-readable rationale.
+      </p>
+
+      <p>
+        Two case studies validated the framework end-to-end: an ASA part on the Modix Big-Meter passed all four feasibility 
+        dimensions, while a 350 × 150 × 100 mm PPS-CF part on the Bambu Lab A1 failed three dimensions simultaneously; 
+        exceeding the machine's build volume, requiring a heated chamber the A1 lacks, and exceeding the A1's nozzle 
+        temperature range; with each failure traced to the specific KG relationship that triggered it. 
+        The same ontology + NLP + reasoning architecture can be generalized to other AM processes by swapping source documents, 
+        and the KG itself can be extended, where live multi-modal sensor data feeds back 
+        into the same knowledge base for real-time defect attribution.
+      </p>
+
+    </div>
+
+    <div class="project-skills">
+      <span class="project-skills-label">Skills demonstrated</span>
+      <div class="project-skills-list">
+        <strong>NLP:</strong> spaCy, regex info extraction, NER, cosine similarity, fuzzy matching &nbsp;·&nbsp;
+        <strong>KG:</strong> OWL, SHACL, SPARQL, RDFLib, Protégé &nbsp;·&nbsp;
+        <strong>Software:</strong> REST API, web dashboard &nbsp;·&nbsp;
+        <strong>Manufacturing:</strong> ISO/ASTM 52900, AM process planning
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+
+<!-- Auto-play carousel logic ─────────────────────────────────── -->
+<script>
+(function () {
+  const carousel = document.getElementById('figCarousel');
+  if (!carousel) return;
+
+  const captions = [
+    '<strong>System overview.</strong> The FDM Process Knowledge Base sits between the design stage and process planning, evaluating each print-job specification against captured process knowledge, design guidelines, and machine &amp; material constraints before G-code is generated.',
+    '<strong>Methodology pipeline.</strong> Three stages run end-to-end. (1) Ontology development: the NLP module extracts terms and relations from AM standards and handbooks, formalized in OWL. (2) Knowledge graph construction: NER pipeline runs entity recognition, relation extraction, and consistency checks to produce the populated FDM Knowledge Graph. (3) Feasibility assessment: the user uploads a print specification, the system generates SPARQL queries and runs reasoning against the KG, and per-dimension feasibility results are returned.',
+    '<strong>Live tool — infeasible case study.</strong> Left: the print specification form (part dimensions, material, machine selection). Right: the assessment output for a 350 × 150 × 100 mm PPS-CF part on the Bambu Lab A1. Three checks fail with specific reasons surfaced from the KG — build size exceeds machine X-axis volume, PPS-CF requires a heated chamber the A1 lacks, and the A1\'s maximum nozzle temperature is below PPS-CF\'s required printing temperature.'
+  ];
+
+  const slides   = carousel.querySelectorAll('.carousel-slide');
+  const dots     = carousel.querySelectorAll('.carousel-dot');
+  const caption  = document.getElementById('figCaption');
+  const btnPrev  = document.getElementById('figPrev');
+  const btnNext  = document.getElementById('figNext');
+
+  const SLIDE_COUNT = slides.length;
+  const ROTATION_MS = 6000;
+  let current = 0;
+  let timerId = null;
+  let isPaused = false;
+
+  function show(i) {
+    current = ((i % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+    caption.innerHTML = captions[current];
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  function startTimer() {
+    stopTimer();
+    if (!isPaused) timerId = setInterval(next, ROTATION_MS);
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  // Manual controls reset the auto-play clock so a user click
+  // doesn't get overridden by an auto-rotation a moment later.
+  btnNext.addEventListener('click', () => { next(); startTimer(); });
+  btnPrev.addEventListener('click', () => { prev(); startTimer(); });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => { show(idx); startTimer(); });
+  });
+
+  // Pause on hover so the reader can study a figure
+  carousel.addEventListener('mouseenter', () => { isPaused = true;  stopTimer(); });
+  carousel.addEventListener('mouseleave', () => { isPaused = false; startTimer(); });
+
+  // Pause when the page is in a background tab (saves cycles)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer(); else startTimer();
+  });
+
+  // Boot
+  show(0);
+  startTimer();
+})();
+</script>
+
+</body>
+</html>

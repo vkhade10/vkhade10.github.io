@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT 1: Page <title> — format "Project Title — Vinayak Khade" -->
+  <title>Data-Driven Predictive Maintenance for Injection Molding — Vinayak Khade</title>
+
+  <!-- EDIT 2: Meta description — one-sentence summary for SEO and link previews -->
+  <meta name="description" content="Six OPC UA sensor streams were integrated with PCA and XGBoost to predict mold-temperature anomalies and prevent unplanned downtime in injection molding.">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <a href="/projects.html" class="back-link">Back to all projects</a>
+
+    <div class="project-page-header">
+
+      <!-- EDIT 3: Project title (h1) — exactly matches the title in app.js -->
+      <h1 class="project-page-title">Data-Driven Predictive Maintenance for Injection Molding</h1>
+
+      <!-- EDIT 4: Tag row.
+           Domain chips (terracotta solid) come first, then a divider, then
+           function chips (cream outline). Use the same chip labels as on
+           the Projects index page. -->
+      <div class="project-page-tags">
+        <span class="tag domain">Manufacturing</span>
+        <span class="tag domain">Applied ML/AI</span>
+        <span class="tag domain">Automation & Mechatronics</span>
+        <span class="tag-divider"></span>
+        <span class="tag">Injection Molding</span>
+        <span class="tag">Sensing &amp; Instrumentation</span>
+        <span class="tag">Inference &amp; Prediction</span>
+        <span class="tag">Real-time Systems &amp; Edge Computing</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         AUTO-PLAY CAROUSEL
+         For projects with multiple figures. Number of <div class="carousel-slide">
+         elements must equal number of dot buttons must equal number of
+         entries in the JS `captions` array at the bottom of this file.
+         For projects with ONE figure: keep one slide, delete the others,
+         delete the prev/next buttons and dots row entirely, and the
+         JS at the bottom can be deleted too.
+         ════════════════════════════════════════════════════════════════ -->
+    <section class="carousel" id="figCarousel"
+             aria-roledescription="carousel" aria-label="Project figures">
+
+      <div class="carousel-viewport">
+
+        <!-- EDIT 5a: First figure path + alt text -->
+        <div class="carousel-slide active" data-slide="0"
+             role="group" aria-roledescription="slide" aria-label="1 of N">
+          <img src="/assets/projects/pdm-injection/Picture5.png"
+               alt="Overall framework for data-driven predictive maintenance in injection molding, integrating OPC UA sensor streams with PCA and XGBoost to predict mold-temperature anomalies and prevent unplanned downtime.">
+        </div>
+
+        <!-- EDIT 5b: Second figure -->
+        <div class="carousel-slide" data-slide="1"
+             role="group" aria-roledescription="slide" aria-label="2 of N">
+          <img src="/assets/projects/pdm-injection/Map.png"
+               alt="IBM Watson Relationship Map">
+        </div>
+
+        <!-- EDIT 5c: Third figure (delete this whole block if you only have 2 figures) -->
+        <div class="carousel-slide" data-slide="2"
+             role="group" aria-roledescription="slide" aria-label="3 of N">
+          <img src="/assets/projects/pdm-injection/plots.png"
+               alt="(a) PCA score plot showing the cycles in feature space, and (b) predicted vs. actual mold temperature time-series">
+        </div>
+
+      </div>
+
+      <!-- EDIT 6: First caption (must match the slide visible on page load,
+           which is the slide with class "active" above) -->
+      <p class="carousel-caption" id="figCaption" aria-live="polite">
+        <strong>Predictive Maintenance Framework.</strong> The system integrates OPC UA sensor streams with PCA and XGBoost to predict mold-temperature anomalies and prevent unplanned downtime.
+      </p>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" id="figPrev" aria-label="Previous figure">Prev</button>
+        <div class="carousel-dots" role="tablist">
+          <!-- EDIT 7: One dot button per slide. Update aria-labels too. -->
+          <button type="button" class="carousel-dot active" data-target="0" aria-label="Figure 1: Predictive Maintenance Framework"></button>
+          <button type="button" class="carousel-dot" data-target="1" aria-label="Figure 2: IBM Watson Relationship Map"></button>
+          <button type="button" class="carousel-dot" data-target="2" aria-label="Figure 3: PCA and XGBoost Results"></button>
+        </div>
+        <button type="button" class="carousel-btn" id="figNext" aria-label="Next figure">Next</button>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         NARRATIVE — 3 paragraphs maximum
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-narrative">
+
+      <!-- EDIT 8: Paragraph 1 — problem + contribution -->
+      <p>
+        Unplanned downtime in injection molding is often caused by gradual degradation of the cooling system, 
+        which manifests as mold-temperature drift before it produces visible part defects. The natural way to predict 
+        this drift is to instrument the mold and read temperature directly, but direct mold-temperature sensing is 
+        impractical in production environments because it interferes with part quality, requires regular recalibration, 
+        and is rarely retrofittable on existing machines. This work asks a different question: can mold-temperature 
+        anomalies be predicted reliably using only sensor streams that are already available in production, 
+        none of which directly measure mold temperature? The answer turns out to be yes, given the right combination of 
+        sensor fusion, dimensionality reduction, and cloud-scale model training.
+      </p>
+
+      <!-- EDIT 9: Paragraph 2 — methodology -->
+      <p>
+        Six OPC UA sensor streams were integrated from the injection-molding cell: barrel pressure, clamp force, 
+        cavity pressure, cavity temperature (a proxy, not the mold temperature itself), screw position, and micro-strain; 
+        and routed through an edge-cloud architecture for real-time analysis. Principal Component Analysis reduces the 
+        high-dimensional cycle-based feature space to a small number of orthogonal components that capture the dominant 
+        variation across cycles, making the prediction task tractable for downstream models. An XGBoost regressor 
+        trained on IBM Watson Studio consumes the PCA-projected features and predicts mold-temperature behavior cycle-by-cycle, 
+        with anomalies surfaced as deviations between predicted and observed thermal trajectories. The edge layer handles 
+        synchronization, preprocessing, and on-cell inference; the cloud layer handles model training, retraining, and 
+        longitudinal analysis.
+      </p>
+
+      <!-- EDIT 10: Paragraph 3 — results + significance -->
+      <p>
+        The framework was validated on production-equivalent injection-molding data spanning normal operation and induced 
+        cooling-system degradation. It predicted mold-temperature anomalies at 3.29% average error using only the indirect 
+        sensors — establishing that the framework's value comes not from any single sensor but from the fusion of multiple 
+        production-available signals through dimensionality reduction. The architecture pattern: heterogeneous OPC UA 
+        sensors, edge-cloud split, PCA-driven feature compression, gradient-boosted prediction, generalizes to other 
+        industrial-process reliability problems where the quantity of interest is difficult to measure directly.
+      </p>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         SKILLS DEMONSTRATED — 3 to 4 tight clusters
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-skills">
+      <span class="project-skills-label">Skills demonstrated</span>
+      <!-- EDIT 11: Skills block — each cluster as <strong>Label:</strong> items -->
+      <div class="project-skills-list">
+        <strong>Industry 4.0:</strong> OPC UA sensor integration, edge–cloud architecture, heterogeneous data streams, real-time processing &nbsp;·&nbsp;
+        <strong>Machine learning:</strong> PCA dimensionality reduction, XGBoost regression, model training on IBM Watson Studio &nbsp;·&nbsp;
+        <strong>IM domain:</strong> injection molding cycle analysis, in-mold sensing limitations, production-equivalent validation &nbsp;·&nbsp;
+        <strong>Manufacturing:</strong> predictive maintenance, mold-temperature anomaly detection, cooling-system degradation modeling
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CAROUSEL SCRIPT
+     For projects with one figure: delete this <script> block entirely
+     AND delete the prev/next/dot controls inside <section class="carousel">.
+     ════════════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  const carousel = document.getElementById('figCarousel');
+  if (!carousel) return;
+
+  // EDIT 12: Captions array — ONE caption per slide, in order.
+  // First caption MUST match the <p class="carousel-caption"> markup above
+  // (since that's what shows on page load before the script runs).
+  // Use \' for apostrophes inside the strings. HTML tags inside strings
+  // (like <strong>) are allowed and will render.
+  const captions = [
+    '<strong>Predictive Maintenance Framework.</strong> The system integrates OPC UA sensor streams with PCA and XGBoost to predict mold-temperature anomalies and prevent unplanned downtime.',
+    '<strong>IBM Watson Relationship Mapping.</strong> A hyper-parameter optimization (HPO) algorithm is employed to automatically explore a search space of potential models and compare cost function and scoring, thus enabling a fast convergence to the optimal solution. To better demonstrate the process, the relationship map generated using AutoAI tool is shown here.',
+    '<strong>PCA and XGBoost Results.</strong> (a) PCA score plot showing the cycles in feature space, and (b) predicted vs. actual mold temperature time-series.'
+  ];
+
+  const slides   = carousel.querySelectorAll('.carousel-slide');
+  const dots     = carousel.querySelectorAll('.carousel-dot');
+  const caption  = document.getElementById('figCaption');
+  const btnPrev  = document.getElementById('figPrev');
+  const btnNext  = document.getElementById('figNext');
+
+  const SLIDE_COUNT = slides.length;
+  const ROTATION_MS = 6000;
+  let current = 0;
+  let timerId = null;
+  let isPaused = false;
+
+  function show(i) {
+    current = ((i % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+    caption.innerHTML = captions[current];
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  function startTimer() {
+    stopTimer();
+    if (!isPaused) timerId = setInterval(next, ROTATION_MS);
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  // Manual controls reset the auto-play clock
+  btnNext.addEventListener('click', () => { next(); startTimer(); });
+  btnPrev.addEventListener('click', () => { prev(); startTimer(); });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => { show(idx); startTimer(); });
+  });
+
+  // Pause on hover so the reader can study a figure
+  carousel.addEventListener('mouseenter', () => { isPaused = true;  stopTimer(); });
+  carousel.addEventListener('mouseleave', () => { isPaused = false; startTimer(); });
+
+  // Pause when the page is in a background tab
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer(); else startTimer();
+  });
+
+  show(0);
+  startTimer();
+})();
+</script>
+
+</body>
+</html>

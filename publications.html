@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications — Vinayak Khade</title>
+  <meta name="description" content="Peer-reviewed publications across ASME, Springer, Elsevier, IEEE, and SAE venues.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <h1 class="page-title">Publications</h1>
+    <p class="lede"style="display:none;">
+      Seven peer-reviewed publications across ASME, Springer, Elsevier, IEEE, and SAE venues. Two manuscripts currently under review.
+    </p>
+
+    <ul class="pub-list">
+
+      <li id="pub-mstfn" class="pub">
+        <h3 class="pub-title">Defect Detection in Additive Manufacturing through Machine Data Analysis: Mitigating Data Imbalance</h3>
+        <p class="pub-authors"><strong>Khade, V.</strong>, Yang, H., Hu, X., et al.</p>
+        <p class="pub-venue">ASME International Manufacturing Science and Engineering Conference (MSEC) 2026</p>
+        <p class="pub-summary">Additive manufacturing processes are susceptible to defects leading to quality loss and 
+          resource waste, and most real-time detection methods rely on external sensors that add cost and complexity. 
+          This work proposes a sensor-free approach using only machine-intrinsic data already available from the printer firmware: 
+          toolpath coordinates, extrusion rates, print speed, and temperatures. An LSTM-based Multi-Scale Temporal Fusion Network is 
+          paired with three time-series augmentation strategies (SMOTE-TS, TimeGAN, temporal perturbation) to 
+          mitigate severe class imbalance. SMOTE-TS with the MSTFN delivered the largest gain, 
+          raising Matthews Correlation Coefficient from 54.2% to 67.3% on unseen test runs.</p>
+      </li>
+
+      <li id="pub-feasibility" class="pub">
+        <h3 class="pub-title">Print Feasibility Assessment Framework for Fused Deposition Modeling</h3>
+        <p class="pub-authors"><strong>Khade, V.</strong>, Singh, S. A., Farahani, S.</p>
+        <p class="pub-venue">ASME International Manufacturing Science and Engineering Conference (MSEC) 2026</p>
+        <p class="pub-summary">Fused deposition modeling often suffers from design-process incompatibilities: combinations of material, printer 
+          specifications, and part geometry that are not feasible for the intended build, leading to print failures and resource waste. 
+          This work introduces a knowledge-driven feasibility assessment framework that integrates ontology and knowledge graph reasoning to 
+          evaluate user requirements at the earliest stage of the FDM workflow. The ontology formalizes materials, printer capabilities, 
+          geometric constraints, and quality requirements alongside their relationships; the knowledge graph enables queries and 
+          reasoning to determine feasibility. A web-based interface provides users with real-time feasibility feedback, 
+          ensuring only feasible specifications proceed to slicing and fabrication.</p>
+      </li>
+
+      <li id="pub-casmsan" class="pub">
+        <h3 class="pub-title">
+          Cascaded Deep Learning Framework for Machine Data Driven Defect Detection and Classification in Additive Manufacturing 
+          <span class="pub-status">Under review</span>
+        </h3>
+        <p class="pub-authors"><strong>Khade, V.</strong> et al.</p>
+        <p class="pub-venue">Springer Journal of Intelligent Manufacturing</p>
+        <p class="pub-summary">Reliable real-time defect detection in fused deposition modeling is challenging due to complex temporal and 
+          parameter dependencies, and existing monitoring approaches commonly rely on external sensing modalities that increase hardware 
+          cost and integration complexity. This work introduces a non-intrusive monitoring strategy based solely on machine-intrinsic data 
+          streams from the printer firmware. A cascaded deep learning framework performs sequential defect detection and defect-type 
+          classification: the first stage performs binary anomaly detection to identify defective process windows, 
+          which the second stage classifies into specific defect categories. Both stages share a unified architecture integrating 
+          multi-scale convolutional feature extraction, a bidirectional LSTM for temporal modeling, and adaptive attention mechanisms. 
+          The cascaded design decouples detection from classification and reduces the effects of class imbalance, increasing the overall accuracy by 11%.</p>
+      </li>
+
+      <li id="pub-reqcity" class="pub">
+        <h3 class="pub-title">
+          ReqCity: A City-Based Visualization for the Verification of System Requirements to Conform to the ISO/IEC/IEEE 29148:2018 Standard
+          <span class="pub-status">Under review</span>
+        </h3>
+        <p class="pub-authors">Sahu, C. K., <strong>Khade, V. S.</strong>, Elapolu, M. S. R., Rai, R., Castanier, M. P., Gorsich, D. <em>— co-first authors: Sahu and Khade</em></p>
+        <p class="pub-venue">IEEE Transactions on Software Engineering</p>
+        <p class="pub-summary">Verifying system requirements against the ISO/IEC/IEEE 29148:2018 standard is typically a manual, 
+          error-prone process that scales poorly with specification size. This work introduces ReqCity, a 3D city-metaphor visualization 
+          tool in Unreal Engine 4 that surfaces verification results as an interactive cityscape: buildings, streets, and districts map 
+          to requirements, their characteristics, and their hierarchical relationships. A supporting NLP pipeline (spaCy) grounded in 
+          42 INCOSE rules computes requirement-to-rule, requirement-to-characteristic, and requirement-to-need traceability matrices. 
+          Validated on the NYC Connected Vehicle Pilot Deployment system requirements specification 
+          (395 requirements, 31 needs, 23,852 visual artifacts). A 26-participant user study showed 9% higher verification accuracy and 29% time 
+          reduction over Excel and graph-based baselines (p = 0.007).</p>
+      </li>
+
+      <li id="pub-pdm" class="pub">
+        <h3 class="pub-title">A Data-Driven Predictive Maintenance Framework for the Injection Molding Process</h3>
+        <p class="pub-authors">Farahani, S., <strong>Khade, V.</strong>, Basu, S., Pilla, S.</p>
+        <p class="pub-venue">Journal of Manufacturing Processes 80 (2022): 887–897</p>
+        <p class="pub-summary">Unplanned downtime from cooling-system degradation is a persistent reliability problem in injection molding, 
+          and direct mold-temperature sensing is often impractical in production environments. This work proposes an Industry 4.0 framework 
+          for predictive maintenance that integrates edge and cloud computing across six heterogeneous OPC UA sensor streams: barrel pressure, 
+          clamp force, cavity pressure and temperature, screw position, and micro-strain. Edge-side preprocessing and PCA dimensionality reduction 
+          feed an XGBoost model trained on IBM Watson, predicting mold-temperature anomalies caused by cooling-system degradation at 3.29% average 
+          error using only data sources uncorrelated with mold temperature.</p>
+        <a class="pub-link" href="https://doi.org/10.1016/j.jmapro.2022.06.013" target="_blank" rel="noopener">Read the paper →</a>
+      </li>
+
+      <li id="pub-mission-reqs" class="pub">
+        <h3 class="pub-title">Elicitation, Computational Representation, and Analysis of Mission and System Requirements</h3>
+        <p class="pub-authors">Masoudi, N., Rai, R., <strong>Khade, V.</strong> et al.</p>
+        <p class="pub-venue">SAE International Journal of Advances and Current Practices in Mobility, 2023</p>
+        <p class="pub-summary">Effective requirements engineering for complex systems depends on capturing both the breadth of stakeholder 
+          needs and the dense web of relationships among individual requirements. This work brings three interrelated contributions to that 
+          problem: a case study of 11 RE practitioners across military and academic contexts producing process models and thematic analyses; 
+          an experimental study comparing gamified versus plain requirement-elicitation interfaces; and a three-relationship graph framework 
+          that models requirement interdependencies through keyword similarity (LSA with singular value decomposition), semantic similarity 
+          (Sentence-BERT), and contextual proximity (document-tree distance). Together, these enable traceable, machine-readable analysis of 
+          how requirement changes cascade through complex specifications.</p>
+        <a class="pub-link" href="https://doi.org/10.4271/2022-01-0363" target="_blank" rel="noopener">Read the paper →</a>
+      </li>
+
+      <li id="pub-gamification" class="pub">
+        <h3 class="pub-title">Requirements Elicitation: Impacts of Gamification on Variety, Novelty, and Completeness</h3>
+        <p class="pub-authors"><strong>Khade, V.</strong>, Masoudi, N., Acena, D., Freeman, G., Rai, R., Gorsich, D., Rizzo, D., Castanier, M.</p>
+        <p class="pub-venue">ASME International Mechanical Engineering Congress and Exposition (IMECE) 2022</p>
+        <p class="pub-summary">Whether the interface used to elicit requirements affects the quality of what stakeholders contribute is an 
+          open question with practical implications for systems engineering. This work tests the question experimentally with 25 senior 
+          mechanical engineering teams completing a recycling design problem under two conditions: a gamified interface (Pointagram) 
+          and a plain web survey. Outputs were analyzed across four dimensions: quantity, variety (18-category coding scheme, κ = 0.83), 
+          novelty (GloVe embeddings with soft cosine similarity), and completeness (grammatical parsing). The gamified condition 
+          produced 41% more requirements (p = 0.033), but variety, novelty, and completeness showed no statistically significant 
+          differences between conditions indicating need for further investigation.</p>
+          <a class="pub-link" href="https://doi.org/10.1115/IMECE2022-96016" target="_blank" rel="noopener">Read the paper →</a>
+      </li>
+
+    </ul>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

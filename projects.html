@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Vinayak Khade</title>
+  <meta name="description" content="Selected projects across Manufacturing, Applied ML/AI, Automation & Mechatronics, and Software Systems & Visualization.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <h1 class="page-title">Projects</h1>
+    <p class="lede" style="display:none;">
+      Filter by what these projects are <em>about</em> (domain) or by what they <em>do</em> (function). Combine multiple tags to find work at the intersections — every selected tag must match.
+    </p>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <div class="filter-group">
+        <span class="filter-label">Domain</span>
+        <div class="pills">
+          <button class="pill" data-type="domain" data-value="manuf">Manufacturing</button>
+          <button class="pill" data-type="domain" data-value="ml">Applied ML/AI</button>
+          <button class="pill" data-type="domain" data-value="auto">Automation &amp; Mechatronics</button>
+          <button class="pill" data-type="domain" data-value="sw">Software Systems &amp; Visualization</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Function · By process</span>
+        <div class="pills">
+          <button class="pill" data-type="function" data-value="am">Additive Manufacturing</button>
+          <button class="pill" data-type="function" data-value="im">Injection Molding</button>
+          <button class="pill" data-type="function" data-value="composites">Composites Manufacturing</button>
+          <button class="pill" data-type="function" data-value="mechanical">Mechanical Design &amp; Analysis</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Function · By capability</span>
+        <div class="pills">
+          <button class="pill" data-type="function" data-value="sensing">Sensing &amp; Instrumentation</button>
+          <button class="pill" data-type="function" data-value="inference">Inference &amp; Prediction</button>
+          <button class="pill" data-type="function" data-value="reasoning">Reasoning &amp; Decision Support</button>
+          <button class="pill" data-type="function" data-value="optimization">Process Optimization &amp; DoE</button>
+          <button class="pill" data-type="function" data-value="realtime">Real-time Systems &amp; Edge Computing</button>
+          <button class="pill" data-type="function" data-value="datapipe">Data Pipelines &amp; Visualization</button>
+          <button class="pill" data-type="function" data-value="nlp">NLP &amp; Text Analytics</button>
+        </div>
+      </div>
+      <div class="filter-status">
+        <span class="count" id="vkCount">14 projects</span>
+        <button class="clear-btn" id="vkClear" disabled>Clear filters</button>
+      </div>
+    </div>
+
+    <div id="vkResults"></div>
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

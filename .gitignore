@@ -1,0 +1,11 @@
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+
+.DS_Store
+Thumbs.db
+*.swp
+node_modules/
+__pycache__/

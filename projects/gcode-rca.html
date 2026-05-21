@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT 1: Page <title> — format "Project Title — Vinayak Khade" -->
+  <title>G-code Analysis for Defect Prediction & Mitigation — Vinayak Khade</title>
+
+  <!-- EDIT 2: Meta description — one-sentence summary for SEO and link previews -->
+  <meta name="description" content="A Gramian Angular Field + CNN model is built to predict defect-inducing G-code patterns before printing begins, catching failures invisible to sensor-based monitoring.">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <div id="sidebar-slot"></div>
+
+  <main class="main">
+    <nav class="topnav">
+      <a href="/index.html">About</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/assets/VKhade_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+
+    <a href="/projects.html" class="back-link">Back to all projects</a>
+
+    <div class="project-page-header">
+
+      <!-- EDIT 3: Project title (h1) — exactly matches the title in app.js -->
+      <h1 class="project-page-title">G-code Analysis for Defect Prediction & Mitigation</h1>
+
+      <!-- EDIT 4: Tag row.
+           Domain chips (terracotta solid) come first, then a divider, then
+           function chips (cream outline). Use the same chip labels as on
+           the Projects index page. -->
+      <div class="project-page-tags">
+        <span class="tag domain">Manufacturing</span>
+        <span class="tag domain">Applied ML/AI</span>
+        <span class="tag-divider"></span>
+        <span class="tag">Additive Manufacturing</span>
+        <span class="tag">Inference &amp; Prediction</span>
+        <span class="tag">Reasoning &amp; Decision Support</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         AUTO-PLAY CAROUSEL
+         For projects with multiple figures. Number of <div class="carousel-slide">
+         elements must equal number of dot buttons must equal number of
+         entries in the JS `captions` array at the bottom of this file.
+         For projects with ONE figure: keep one slide, delete the others,
+         delete the prev/next buttons and dots row entirely, and the
+         JS at the bottom can be deleted too.
+         ════════════════════════════════════════════════════════════════ -->
+    <section class="carousel" id="figCarousel"
+             aria-roledescription="carousel" aria-label="Project figures">
+
+      <div class="carousel-viewport">
+
+        <!-- EDIT 5a: First figure path + alt text -->
+        <div class="carousel-slide active" data-slide="0"
+             role="group" aria-roledescription="slide" aria-label="1 of N">
+          <img src="/assets/projects/gcode-rca/Picture3.png"
+               alt="A deep-learning approach for analyzing G-code as a structured input signal to predict where defects are likely to occur in the printed part, even before printing begins. The G-code is transformed into a Gramian Angular Field image that captures temporal patterns in the toolpath and extrusion commands, and a convolutional neural network is trained to classify these images as likely to produce defects or not.">
+        </div>
+
+        
+        <!-- EDIT 5b: Second figure -->
+        <!--
+        <div class="carousel-slide" data-slide="1"
+             role="group" aria-roledescription="slide" aria-label="2 of N">
+          <img src="/assets/projects/mstfn/Experimentation and Data Collection.png"
+               alt="16 Design of Experiments using Taguchi method were conducted to generate a set of runs with varying defect types and severities, 
+               and various machine-intrinsic features were extracted and labeled using semi-automatic methods.">
+        </div> -->
+
+        <!-- EDIT 5c: Third figure (delete this whole block if you only have 2 figures) -->
+        <!--
+        <div class="carousel-slide" data-slide="2"
+             role="group" aria-roledescription="slide" aria-label="3 of N">
+          <img src="/assets/projects/mstfn/Picture2.png"
+               alt="Cascaded architecture: first sub-network performs binary anomaly detection, flagged windows pass to the second sub-network for multi-class defect classification.">
+        </div> -->
+
+      </div>
+
+      <!-- EDIT 6: First caption (must match the slide visible on page load,
+           which is the slide with class "active" above) -->
+      <p class="carousel-caption" id="figCaption" aria-live="polite">
+        <strong>G-code Analysis.</strong> A deep-learning approach for analyzing G-code as a structured input signal to predict where defects are likely to occur in the printed part, even before printing begins. The G-code is transformed into a Gramian Angular Field image that captures temporal patterns in the toolpath and extrusion commands, and a convolutional neural network is trained to classify these images as likely to produce defects or not.
+      </p>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" id="figPrev" aria-label="Previous figure">Prev</button>
+        <div class="carousel-dots" role="tablist">
+          <!-- EDIT 7: One dot button per slide. Update aria-labels too. -->
+          <button type="button" class="carousel-dot active" data-target="0" aria-label="Figure 1: G-code Analysis"></button>
+          <!--<button type="button" class="carousel-dot" data-target="1" aria-label="Figure 2: Augmentation comparison"></button>
+          <button type="button" class="carousel-dot" data-target="2" aria-label="Figure 3: CasMSAN cascaded design"></button> -->
+        </div>
+        <button type="button" class="carousel-btn" id="figNext" aria-label="Next figure">Next</button>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         NARRATIVE — 3 paragraphs maximum
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-narrative">
+
+      <!-- EDIT 8: Paragraph 1 — problem + contribution -->
+      <p>
+        Most real-time defect detection systems in additive manufacturing operate after the print has started, reacting to 
+        anomalies as they manifest in sensor data. But many defects are deterministic consequences of choices made before 
+        the print begins: toolpath transitions, retraction patterns, layer-time variations, and command sequences encoded in 
+        the slicer-generated G-code. Identifying these defect-inducing patterns before fabrication offers a different kind 
+        of intervention: rather than detecting a failure mid-print, the system can flag risky regions of the toolpath and recommend 
+        mitigation before any material is extruded. This work develops a deep-learning approach for analyzing G-code as a 
+        structured input signal to predict where defects are likely to occur and to surface the responsible command sequences.
+      </p>
+
+      <!-- EDIT 9: Paragraph 2 — methodology -->
+      <p>
+        G-code is a discrete, text-based instruction stream; not a natural input for convolutional or recurrent networks designed 
+        for continuous signals. The methodology addresses this by encoding G-code as a Gramian Angular Summation Field (GASF): 
+        a 2D representation that converts a one-dimensional command sequence into an image-like format where geometric and 
+        temporal relationships between commands are preserved as spatial patterns. The GASF representation is then fed to a 
+        convolutional neural network trained on labeled G-code segments paired with downstream defect outcomes, allowing the 
+        model to learn which command patterns correlate with which defect modes. To make the predictions actionable rather than 
+        opaque, an explainable-AI layer (saliency mapping on the GASF input) identifies which specific G-code commands triggered a 
+        defect prediction, converting an abstract probability into a concrete pointer at the responsible toolpath segment.
+      </p>
+
+      <!-- EDIT 10: Paragraph 3 — results + significance -->
+      <p>
+        The output is a pre-print diagnostic that complements both pre-print decision support (the <a href="/projects/feasibility-kg.html">Tier-1 feasibility framework</a>, 
+        which checks specification feasibility before slicing) and in-process monitoring (the <a href="/projects/real-time-rca.html">Tier-3 real-time system</a>, 
+        which reacts during printing). Within the multi-tier monitoring architecture, this G-code analysis layer fills the gap 
+        between the two; operating after slicing but before execution to catch defect causes invisible to specification-level 
+        checks and to sensor-based monitoring alike. The XAI-driven attribution also lets the system go 
+        beyond prediction to suggest specific command-level modifications that would reduce defect risk, moving the work from 
+        passive prediction toward proactive toolpath adjustment.
+      </p>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         SKILLS DEMONSTRATED — 3 to 4 tight clusters
+         ════════════════════════════════════════════════════════════════ -->
+    <div class="project-skills">
+      <span class="project-skills-label">Skills demonstrated</span>
+      <!-- EDIT 11: Skills block — each cluster as <strong>Label:</strong> items -->
+      <div class="project-skills-list">
+        <strong>Deep learning:</strong> Gramian Angular Field encoding, convolutional neural networks, time-series-to-image transforms, PyTorch &nbsp;·&nbsp;
+        <strong>AM domain:</strong> G-code structure, slicer-generated toolpaths, defect-mode taxonomy, pre-execution analysis &nbsp;·&nbsp;
+        <strong>Data Pipeline:</strong> automated G-code parsing, dataset labeling, end-to-end training pipeline, explainable AI for model interpretability &nbsp;·&nbsp;
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CAROUSEL SCRIPT
+     For projects with one figure: delete this <script> block entirely
+     AND delete the prev/next/dot controls inside <section class="carousel">.
+     ════════════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  const carousel = document.getElementById('figCarousel');
+  if (!carousel) return;
+
+  // EDIT 12: Captions array — ONE caption per slide, in order.
+  // First caption MUST match the <p class="carousel-caption"> markup above
+  // (since that's what shows on page load before the script runs).
+  // Use \' for apostrophes inside the strings. HTML tags inside strings
+  // (like <strong>) are allowed and will render.
+  const captions = [
+    '<strong>G-code analysis.</strong> A deep-learning approach for analyzing G-code as a structured input signal to predict where defects are likely to occur in the printed part, even before printing begins. The G-code is transformed into a Gramian Angular Field image that captures temporal patterns in the toolpath and extrusion commands, and a convolutional neural network is trained to classify these images as likely to produce defects or not.',
+    /*'<strong>Augmentation comparison.</strong> Three time-series augmentation strategies were systematically benchmarked against the class-imbalance problem: SMOTE-TS (synthetic minority oversampling adapted for time series), TimeGAN (generative-adversarial synthesis of realistic temporal patterns), and temporal perturbation (jitter, scaling, time-warping applied to existing samples).',
+    '<strong>CasMSAN cascaded design.</strong> The second study\'s cascaded architecture decouples detection from classification: the first sub-network performs binary anomaly detection on the full data stream, and only flagged windows pass to the second sub-network for defect-type classification. Both stages share a unified MSAN backbone.' */
+  ];
+
+  const slides   = carousel.querySelectorAll('.carousel-slide');
+  const dots     = carousel.querySelectorAll('.carousel-dot');
+  const caption  = document.getElementById('figCaption');
+  const btnPrev  = document.getElementById('figPrev');
+  const btnNext  = document.getElementById('figNext');
+
+  const SLIDE_COUNT = slides.length;
+  const ROTATION_MS = 6000;
+  let current = 0;
+  let timerId = null;
+  let isPaused = false;
+
+  function show(i) {
+    current = ((i % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+    caption.innerHTML = captions[current];
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  function startTimer() {
+    stopTimer();
+    if (!isPaused) timerId = setInterval(next, ROTATION_MS);
+  }
+
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  // Manual controls reset the auto-play clock
+  btnNext.addEventListener('click', () => { next(); startTimer(); });
+  btnPrev.addEventListener('click', () => { prev(); startTimer(); });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => { show(idx); startTimer(); });
+  });
+
+  // Pause on hover so the reader can study a figure
+  carousel.addEventListener('mouseenter', () => { isPaused = true;  stopTimer(); });
+  carousel.addEventListener('mouseleave', () => { isPaused = false; startTimer(); });
+
+  // Pause when the page is in a background tab
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer(); else startTimer();
+  });
+
+  show(0);
+  startTimer();
+})();
+</script>
+
+</body>
+</html>
