@@ -4,6 +4,12 @@ A phone-first manufacturing inventory and QR label pilot. A labmate selects a sy
 
 [Open the CML Lab Inventory pilot](https://vkhade10.github.io/cml/lab-inventory/)
 
+## Add a new item
+
+Click **Add new item**, enter the item details, then choose **Save item and create label**. Enter the process and machine short codes in uppercase. For an individual asset use quantity 1. For stock enter the amount and unit. Saving once adds the record to the searchable inventory, issues its permanent printed ID, and enables **Download PNG**. Canceling discards the draft. Editing the saved record keeps its printed ID.
+
+Custom labels use a separate record group in the URL. On the original browser a scan opens the saved record. On a different browser a custom label opens a registration form with the codes from the printed ID. Item details remain local until shared workbook integration is deployed. The Excel download includes the items added on the current device.
+
 ## Current behavior
 
 - Search six example records by item, process, machine, or tool type. Select a record to see quantity, location, tracking method, and replenishable status.

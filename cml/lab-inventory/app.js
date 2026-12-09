@@ -4,6 +4,14 @@ const canvas = el("label");
 const storagePrefix = "cml-lab-inventory.v1:";
 const labelPattern = /^[A-Z0-9]{1,6}-[A-Z0-9]{1,6}-[RN]-\d{8}-\d{6}(-\d{2,})?$/;
 let route = "", justGenerated = "", editingRoute = "", original = "";
+const customKey = "~";
+const newItemRoute = "~new";
+let previousRoute = "";
+function blankItem(id = "") {
+  const [processCode = "", machineCode = "", stock] = id.split("-");
+  return {key:customKey, item:"", type:"", process:"", process_code:processCode, machine:"", machine_code:machineCode,
+    tracking:"Individual item", replenishable:stock==="R"?"Yes":"No", quantity:1, unit:"", location:"", purchase:"", sources:""};
+}
 const inputs = new Map();
 const fields = [
   ["item","Item name"], ["type","Tool type"], ["process","Manufacturing process"], ["process_code","Process abbreviation"],
@@ -23,7 +31,7 @@ function records() {
       const path=k.slice(storagePrefix.length), [base,id,...extra]=path.split("/");
       if(extra.length || !id || !labelPattern.test(id)) continue;
       const source=catalog.find(r=>r.key===base), saved=readSaved(path);
-      if(source && saved?.values) items.push({...source,...saved.values,route:path});
+      if((source || base===customKey) && saved?.values) items.push({...source,...saved.values,route:path});
     }
   } catch { /* Private browsing can restrict storage. Saves report the error. */ }
   return items;
@@ -110,15 +118,22 @@ function render() {
   if (location.hash === "#project" && selected) return;
   const hash = location.hash === "#project" ? "" : location.hash.slice(1);
   const [key,id,...extra] = hash.split("/");
-  const base=catalog.find(r=>r.key===key) || catalog[0];
-  const unknown=Boolean(hash && (key!==base.key || extra.length || (id!==undefined && !labelPattern.test(id))));
-  route=(!unknown && id)?key+"/"+id:base.key;
+  const creating=hash===newItemRoute;
+  const custom=key===customKey && labelPattern.test(id || "");
+  const base=creating || custom ? blankItem(id) : catalog.find(r=>r.key===key) || catalog[0];
+  const unknown=Boolean(!creating && hash && (key!==base.key || extra.length || (id!==undefined && !labelPattern.test(id))));
+  route=creating ? newItemRoute : (!unknown && id)?key+"/"+id:base.key;
   const saved=readSaved(route);
   selected={...base,...saved?.values};
   closeEditor();el("saved").textContent="";el("edit").disabled=unknown;
   el("notice").hidden = !unknown;
   el("notice").textContent = unknown ? "This sample link is unrecognized. Choose a sample below." : "";
-  el("title").textContent = selected.item;
+  el("title").textContent = creating ? "New item" : selected.item || "Register this item";
+  el("form-title").textContent=creating ? "New item details" : "Edit item details";
+  el("submit").textContent=creating ? "Save item and create label" : "Save on this device";
+  el("label-panel").hidden=creating;
+  el("generate").hidden=custom;
+  el("cancel").hidden=custom && !saved;
   const details = {"Process":selected.process,"Machine":selected.machine,"Tool type":selected.type,"Tracking":selected.tracking,
     "Replenishable":selected.replenishable,"Quantity":selected.quantity+" "+selected.unit,"Location":selected.location};
   el("details").replaceChildren();
@@ -146,22 +161,30 @@ function render() {
   canvas.hidden=!ready;el("empty").hidden=ready;el("download").hidden=!ready;el("copy").hidden=!ready;
   if(ready){el("download").href=canvas.toDataURL("image/png");el("download").download=activeId+".png";}
   showItems();
-  if(id && !unknown && !saved?.registered && justGenerated!==route) openEditor();
+  if(creating || (id && !unknown && !saved?.registered && justGenerated!==route)) openEditor();
+  if(creating) {
+    el("record").scrollIntoView({block:"start"});
+    inputs.get("item").focus();
+  }
   justGenerated="";
 }
 const issued = new Map();
-el("generate").onclick = () => {
+function nextLabelRoute(item) {
   const parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
   const t = Object.fromEntries(parts.map(p=>[p.type,p.value]));
-  const prefix=[selected.process_code,selected.machine_code,selected.replenishable==="Yes"?"R":"N",t.year+t.month+t.day,t.hour+t.minute+t.second].join("-");
+  const prefix=[item.process_code,item.machine_code,item.replenishable==="Yes"?"R":"N",t.year+t.month+t.day,t.hour+t.minute+t.second].join("-");
   let count=(issued.get(prefix)||0)+1;
   let id=count===1?prefix:prefix+"-"+String(count).padStart(2,"0");
   if(id===activeId){count++;id=prefix+"-"+String(count).padStart(2,"0");}
-  while(readSaved(selected.key+"/"+id)){count++;id=prefix+"-"+String(count).padStart(2,"0");}
-  const newRoute=selected.key+"/"+id;
+  const used = new Set(records().map(record=>record.route.split("/")[1]));
+  while(used.has(id)){count++;id=prefix+"-"+String(count).padStart(2,"0");}
+  issued.set(prefix,count);
+  return item.key+"/"+id;
+}
+el("generate").onclick = () => {
+  const newRoute=nextLabelRoute(selected);
   try {saveRecord(newRoute,selected,false);}
   catch {el("feedback").textContent="Could not save this label on this device. Allow browser storage and try again.";return;}
-  issued.set(prefix,count);
   justGenerated=newRoute;location.hash=newRoute;
 };
 el("copy").onclick = async () => {
@@ -175,7 +198,14 @@ el("jump-notes").onclick = event => {
   el("project").focus({preventScroll:true});
 };
 el("edit").onclick=()=>{openEditor();inputs.get("item").focus();};
-el("cancel").onclick=()=>{closeEditor();el("edit").focus();};
+el("add").onclick=()=>{
+  if(route!==newItemRoute){previousRoute=route;location.hash=newItemRoute;}
+  else inputs.get("item").focus();
+};
+el("cancel").onclick=()=>{
+  if(route===newItemRoute){location.hash=previousRoute || catalog[0].key;return;}
+  closeEditor();el("edit").focus();
+};
 el("editor").onsubmit=event=>{
   event.preventDefault();
   if(!editingRoute || editingRoute!==route)return;
@@ -194,11 +224,18 @@ el("editor").onsubmit=event=>{
   if(!Number.isFinite(values.quantity) || values.quantity<0 || (values.tracking==="Individual item" && values.quantity!==1)){
     el("error").textContent="Use a nonnegative stock quantity, or 1 for an individual item.";return;
   }
-  try {saveRecord(route,values,true);} catch {el("error").textContent="Save failed. Check available browser storage and try again.";return;}
+  const creating=route===newItemRoute;
+  const destination=creating ? nextLabelRoute(values) : route;
+  try {saveRecord(destination,values,true);} catch {el("error").textContent="Save failed. Check available browser storage and try again.";return;}
+  if(creating) {
+    el("search").value="";
+    location.hash=destination;
+    return;
+  }
   render();el("saved").textContent="Record saved in this browser.";el("edit").focus();
 };
 el("export").onclick=()=>{
-  const rows=[["Printed ID","Sample key",...fields.map(f=>f[1])]];
+  const rows=[["Printed ID","Record group",...fields.map(f=>f[1])]];
   for(const item of records()) rows.push([item.route.split("/")[1]??"",item.key,...fields.map(([k])=>item[k]??"")]);
   const url=URL.createObjectURL(inventoryWorkbook(rows)),a=document.createElement("a");
   a.href=url;a.download="CML-inventory.xlsx";document.body.append(a);a.click();a.remove();
