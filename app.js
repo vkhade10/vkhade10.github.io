@@ -53,6 +53,15 @@ function initProjectsFilter() {
 
   const projects = [
     {
+      id: 'cml-lab-inventory',
+      image: '/cml/lab-inventory/portfolio-label.png',
+      title: 'CML Lab Inventory',
+      href: '/cml/lab-inventory/',
+      desc: 'A phone-friendly pilot for identifying manufacturing tools and stock bins at the point of use. An Excel sample catalog connects each printable QR label to its process, machine, and location.',
+      domains: ['manuf', 'sw'],
+      functions: ['datapipe']
+    },
+    {
     id: 'realtime-multimodal-rca',
     image: '/assets/projects/realtime-multimodal-rca/thumb.png',
     title: 'Multi-modal Real-Time Defect Identification & RCA System',

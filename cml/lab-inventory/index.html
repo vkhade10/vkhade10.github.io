@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163f37">
+<title>CML Lab Inventory | Label pilot</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script><script defer src="qr.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="top"><a href="./" class="brand">CML <span>/</span> Lab inventory</a><a class="project" href="#project" id="jump-notes">Project notes</a></div></header>
+<main>
+<div class="intro"><p class="overline">Manufacturing engineering portfolio</p><h1>Lab inventory</h1><p>Choose a sample item, print its label, and scan it with your phone to reopen its record.</p></div>
+<p id="notice" role="status" hidden></p>
+<div class="grid">
+<section class="panel"><div class="head"><h2>Sample inventory</h2><span id="count"></span></div>
+<label class="search">Find an item<input id="search" type="search" placeholder="Item, process, or machine"></label>
+<div id="items" class="items"></div></section>
+<section class="panel" id="record" aria-label="Selected item">
+<p class="overline">Item record</p><h2 id="title"></h2><dl id="details"></dl>
+<div class="label-box"><div class="head"><h3>Thermal label</h3><small>40 × 12 mm</small></div>
+<div class="paper"><canvas width="320" height="96" id="label" aria-label="QR label preview" hidden></canvas><p id="empty">Generate a label to preview its QR code and item ID.</p></div>
+<output id="labelId"></output><div class="actions"><button id="generate">Generate test label</button><a hidden id="download" class="button" download>Download PNG</a><button hidden id="copy" class="secondary">Copy item link</button></div><p class="feedback" id="feedback" role="status"></p></div>
+</section></div>
+<section class="notes" id="project"><h2>Project notes</h2><div class="notesgrid">
+<div><h3>Engineering objective</h3><p>Connect a physical tool or stock bin to its machine, manufacturing process, and inventory record at the point of use.</p></div>
+<div><h3>Print and scan trial</h3><p>Save the PNG to your iPhone. In Print Master, choose 12 × 40 mm white labels and import the image in Creative Mode. Print one at full size, then scan with Camera.</p></div>
+<div><h3>Pilot scope</h3><p>This public pilot uses synthetic Excel records. New test labels reopen the selected example on another device. Shared editing and Microsoft sign-in are planned for the lab deployment.</p></div></div></section>
+</main><footer>CML Lab Inventory · Public demonstration</footer></body></html>
