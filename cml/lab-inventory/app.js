@@ -1,22 +1,96 @@
 "use strict";
 const el = id => document.getElementById(id);
 const canvas = el("label");
+const storagePrefix = "cml-lab-inventory.v1:";
+const labelPattern = /^[A-Z0-9]{1,6}-[A-Z0-9]{1,6}-[RN]-\d{8}-\d{6}(-\d{2,})?$/;
+let route = "", justGenerated = "", editingRoute = "", original = "";
+const inputs = new Map();
+const fields = [
+  ["item","Item name"], ["type","Tool type"], ["process","Manufacturing process"], ["process_code","Process abbreviation"],
+  ["machine","Machine name"], ["machine_code","Machine short form"], ["tracking","Tracking method",["Individual item","Stock quantity"]],
+  ["replenishable","Replenishable",["Yes","No"]], ["quantity","Quantity"], ["unit","Unit"], ["location","Lab location"],
+  ["purchase","Purchase URL"], ["sources","Reference URLs (one per line)"]
+];
+function readSaved(key) {
+  try { return JSON.parse(localStorage.getItem(storagePrefix + key)); } catch { return null; }
+}
+function records() {
+  const items = catalog.map(r => ({...r, ...readSaved(r.key)?.values, route:r.key}));
+  try {
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k?.startsWith(storagePrefix)) continue;
+      const path=k.slice(storagePrefix.length), [base,id,...extra]=path.split("/");
+      if(extra.length || !id || !labelPattern.test(id)) continue;
+      const source=catalog.find(r=>r.key===base), saved=readSaved(path);
+      if(source && saved?.values) items.push({...source,...saved.values,route:path});
+    }
+  } catch { /* Private browsing can restrict storage. Saves report the error. */ }
+  return items;
+}
+function linkList(value) { return String(value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean); }
+function validLink(value) {
+  try { return ["https:","http:"].includes(new URL(value).protocol); } catch {return false;}
+}
+function buildForm(){
+  for(const [key,label,choices] of fields){
+    const wrapper=document.createElement("label");wrapper.textContent=label;
+    const input=document.createElement(choices?"select":key==="sources"?"textarea":"input");
+    input.name=key;
+    if(choices) for(const choice of choices){const o=document.createElement("option");o.textContent=choice;input.append(o);}
+    if(key==="quantity"){input.type="number";input.min="0";input.step="any";}
+    if(key==="purchase") input.type="url";
+    if(["process_code","machine_code"].includes(key)){input.pattern="[A-Z0-9]{1,6}";input.title="1–6 uppercase letters or digits";}
+    if(["sources","purchase","location"].includes(key))wrapper.className="wide";
+    input.required=!["purchase","sources"].includes(key);
+    if(!choices && key!=="quantity")input.maxLength=key==="sources"?8000:1000;
+    if(["type","process","machine","unit","location"].includes(key)){
+      const list=document.createElement("datalist");list.id="choices-"+key;
+      input.setAttribute("list",list.id);wrapper.append(list);
+    }
+    wrapper.append(input);el("fields").append(wrapper);inputs.set(key,input);
+  }
+}
+function openEditor(){
+  const latest=readSaved(route);
+  selected={...selected,...latest?.values};
+  editingRoute=route; original=JSON.stringify(latest);
+  for(const [key,input] of inputs){
+    input.value=selected[key]??"";input.setCustomValidity("");
+    const list=el("choices-"+key);
+    if(list){
+      list.replaceChildren();
+      for(const text of new Set(records().map(r=>r[key]).filter(Boolean))){
+        const option=document.createElement("option");option.value=text;list.append(option);
+      }
+    }
+  }
+  el("error").textContent="";el("editor").hidden=false;el("edit").hidden=true;el("details").hidden=true;
+  el("saved").textContent="";el("generate").disabled=true;
+}
+function closeEditor(){
+  el("generate").disabled=false;editingRoute="";el("editor").hidden=true;el("edit").hidden=false;el("details").hidden=false;
+}
+function saveRecord(path,values,registered){
+  localStorage.setItem(storagePrefix+path,JSON.stringify({values,registered}));
+}
 let selected, activeUrl = "", activeId = "";
 function showItems() {
   const term = el("search").value.trim().toLowerCase();
-  const records = catalog.filter(r => [r.item,r.process,r.machine,r.type].join(" ").toLowerCase().includes(term));
-  el("count").textContent = records.length + " of " + catalog.length;
+  const all = records();
+  const matches = all.filter(r => [r.item,r.process,r.machine,r.type,r.route,r.location].join(" ").toLowerCase().includes(term));
+  el("count").textContent = matches.length + " of " + all.length;
   el("items").replaceChildren();
-  for (const r of records) {
+  for (const r of matches) {
     const button = document.createElement("button");
-    button.setAttribute("aria-pressed", String(selected?.key === r.key));
+    button.setAttribute("aria-pressed", String(route === r.route));
     const name = document.createElement("strong"), process = document.createElement("small");
-    name.textContent = r.item; process.textContent = r.process + " · " + r.machine_code;
+    name.textContent = r.item; process.textContent = r.route.includes("/") ? r.route.split("/")[1] : r.process + " · " + r.machine_code;
     button.append(name, process);
-    button.onclick = () => { location.hash = r.key; };
+    button.onclick = () => { location.hash = r.route; };
     el("items").append(button);
   }
-  if (!records.length) el("items").textContent = "No matching items.";
+  if (!matches.length) el("items").textContent = "No matching items.";
 }
 function drawLabel(url, id) {
   const matrix = qrMatrix(url);
@@ -36,8 +110,12 @@ function render() {
   if (location.hash === "#project" && selected) return;
   const hash = location.hash === "#project" ? "" : location.hash.slice(1);
   const [key,id,...extra] = hash.split("/");
-  selected = catalog.find(r => r.key === key) || catalog[0];
-  const unknown = hash && (key!==selected.key || extra.length || (id!==undefined && !/^[A-Z0-9]{1,6}-[A-Z0-9]{1,6}-[RN]-\d{8}-\d{6}(-\d{2,})?$/.test(id)));
+  const base=catalog.find(r=>r.key===key) || catalog[0];
+  const unknown=Boolean(hash && (key!==base.key || extra.length || (id!==undefined && !labelPattern.test(id))));
+  route=(!unknown && id)?key+"/"+id:base.key;
+  const saved=readSaved(route);
+  selected={...base,...saved?.values};
+  closeEditor();el("saved").textContent="";el("edit").disabled=unknown;
   el("notice").hidden = !unknown;
   el("notice").textContent = unknown ? "This sample link is unrecognized. Choose a sample below." : "";
   el("title").textContent = selected.item;
@@ -47,6 +125,16 @@ function render() {
   for(const [label,value] of Object.entries(details)){
     const group=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
     dt.textContent=label;dd.textContent=value;group.append(dt,dd);el("details").append(group);
+  }
+  for(const [caption,values] of [["Purchase",linkList(selected.purchase)],["References",linkList(selected.sources)]]){
+    if(!values.length)continue;
+    const group=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+    dt.textContent=caption;
+    for(const url of values.filter(validLink)){
+      const a=document.createElement("a");a.href=url;a.textContent=url;a.target="_blank";a.rel="noopener noreferrer";
+      dd.append(a,document.createElement("br"));
+    }
+    group.append(dt,dd);el("details").append(group);
   }
   activeId="";activeUrl="";el("feedback").textContent="";
   if(id && !unknown){
@@ -58,6 +146,8 @@ function render() {
   canvas.hidden=!ready;el("empty").hidden=ready;el("download").hidden=!ready;el("copy").hidden=!ready;
   if(ready){el("download").href=canvas.toDataURL("image/png");el("download").download=activeId+".png";}
   showItems();
+  if(id && !unknown && !saved?.registered && justGenerated!==route) openEditor();
+  justGenerated="";
 }
 const issued = new Map();
 el("generate").onclick = () => {
@@ -67,8 +157,12 @@ el("generate").onclick = () => {
   let count=(issued.get(prefix)||0)+1;
   let id=count===1?prefix:prefix+"-"+String(count).padStart(2,"0");
   if(id===activeId){count++;id=prefix+"-"+String(count).padStart(2,"0");}
+  while(readSaved(selected.key+"/"+id)){count++;id=prefix+"-"+String(count).padStart(2,"0");}
+  const newRoute=selected.key+"/"+id;
+  try {saveRecord(newRoute,selected,false);}
+  catch {el("feedback").textContent="Could not save this label on this device. Allow browser storage and try again.";return;}
   issued.set(prefix,count);
-  location.hash=selected.key+"/"+id;
+  justGenerated=newRoute;location.hash=newRoute;
 };
 el("copy").onclick = async () => {
   try{await navigator.clipboard.writeText(activeUrl);el("feedback").textContent="Item link copied.";}
@@ -80,7 +174,42 @@ el("jump-notes").onclick = event => {
   el("project").tabIndex = -1;
   el("project").focus({preventScroll:true});
 };
+el("edit").onclick=()=>{openEditor();inputs.get("item").focus();};
+el("cancel").onclick=()=>{closeEditor();el("edit").focus();};
+el("editor").onsubmit=event=>{
+  event.preventDefault();
+  if(!editingRoute || editingRoute!==route)return;
+  if(original!==JSON.stringify(readSaved(route))){
+    el("error").textContent="This record changed in another tab. Cancel and reopen Edit record to load the latest version.";return;
+  }
+  const values={...selected};
+  for(const [key,input] of inputs){values[key]=input.value.trim();}
+  if(fields.some(([k])=>!["purchase","sources"].includes(k) && !values[k])){
+    el("error").textContent="Complete each required field.";return;
+  }
+  if([values.purchase,...linkList(values.sources)].filter(Boolean).some(url=>!validLink(url))){
+    el("error").textContent="Use a full http:// or https:// address for each link.";return;
+  }
+  values.quantity=Number(values.quantity);
+  if(!Number.isFinite(values.quantity) || values.quantity<0 || (values.tracking==="Individual item" && values.quantity!==1)){
+    el("error").textContent="Use a nonnegative stock quantity, or 1 for an individual item.";return;
+  }
+  try {saveRecord(route,values,true);} catch {el("error").textContent="Save failed. Check available browser storage and try again.";return;}
+  render();el("saved").textContent="Record saved in this browser.";el("edit").focus();
+};
+el("export").onclick=()=>{
+  const rows=[["Printed ID","Sample key",...fields.map(f=>f[1])]];
+  for(const item of records()) rows.push([item.route.split("/")[1]??"",item.key,...fields.map(([k])=>item[k]??"")]);
+  const url=URL.createObjectURL(inventoryWorkbook(rows)),a=document.createElement("a");
+  a.href=url;a.download="CML-inventory.xlsx";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+buildForm();
 el("search").oninput=showItems;
+window.addEventListener("storage",event=>{
+  if(event.key && !event.key.startsWith(storagePrefix))return;
+  if(editingRoute)showItems();else render();
+});
 window.addEventListener("hashchange",render);
 render();
 if(location.hash.includes("/")) el("record").scrollIntoView({block:"start"});

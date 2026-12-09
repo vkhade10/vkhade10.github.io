@@ -1,6 +1,6 @@
 # CML Lab Inventory
 
-A phone-first manufacturing inventory and QR label pilot. A labmate selects a synthetic tool or stock bin, generates a 40 × 12 mm label for a Phomemo D30, and scans it with the normal phone Camera to reopen its record. The pilot illustrates process and machine traceability, point-of-use identification, and the difference between individual assets and replenishable stock.
+A phone-first manufacturing inventory and QR label pilot. A labmate selects a synthetic tool or stock bin, generates a 40 × 12 mm label for a Phomemo D30, and scans it with the normal phone Camera to reopen its record. On a device’s first scan of a label, the editable form opens automatically. The pilot illustrates process and machine traceability, point-of-use identification, and the difference between individual assets and replenishable stock.
 
 [Open the CML Lab Inventory pilot](https://vkhade10.github.io/cml/lab-inventory/)
 
@@ -9,8 +9,10 @@ A phone-first manufacturing inventory and QR label pilot. A labmate selects a sy
 - Search six example records by item, process, machine, or tool type. Select a record to see quantity, location, tracking method, and replenishable status.
 - Generate or download a monochrome 320 × 96 pixel PNG. Set the physical media and image size to 40 mm long by 12 mm high in Print Master. Use a solid white background and retain the space around the QR.
 - The readable ID uses process code, machine code, R/N, and Eastern lab date/time. Additional generations in the same second within one open page receive a numeric suffix. Keep the generated link to reprint that label. A production system must allocate IDs centrally for concurrent users.
-- The QR links to a static catalog entry plus the printed ID in the URL fragment. Opening the link on another device recreates the same sample label. The fragment contains public demonstration data. Each new test label refers to a catalog example; issuing it does not reserve an item in a shared inventory.
-- Excel is the editable source of the public sample catalog. Run the Python builder after changing it. The live lab workbook, authentication, shared registration, configurable fields, reference links, stock movements, and audit history belong to the next implementation phase.
+- Use **Edit record** on a sample before printing or on a labeled record afterward. Each label has its own saved details. Update item name, tool type, process, machine, tracking, replenishable status, quantity, unit, location, purchase URL and reference URLs. Previously entered field values are offered as suggestions. Printing freezes the readable ID.
+- A first scan on a device prompts for registration. After saving, the same browser shows the saved details and an Edit record button. Safari and other browser profiles each have separate storage. Edits are private to the browser and clearing site data removes them. Download inventory (.xlsx) exports the sample rows and this browser’s saved label records to a workbook. Cross-device editing using the lab’s Teams workbook remains a separate deployment step.
+- The QR links to a static catalog entry plus the printed ID in the URL fragment. Opening the link on another device loads the same sample and printed ID, with a form for that device. The fragment contains public demonstration data. Each new test label refers to a catalog example; issuing it does not reserve an item in a shared inventory.
+- Excel is the editable source of the public sample catalog. Run the Python builder after changing it. Team-wide workbook writes, authentication, configurable field definitions, stock movement history, and audit history belong to the next implementation phase.
 
 ## Run locally
 
@@ -23,7 +25,7 @@ A phone-first manufacturing inventory and QR label pilot. A labmate selects a sy
 
 1. Open the repository that publishes `vkhade10.github.io`. In **Settings → Pages**, identify the current publishing source. Keep the existing homepage, theme, and deployment settings.
 2. Copy this project's `cml/lab-inventory/` directory into the publishing root. With branch/root publishing, the entry file is `cml/lab-inventory/index.html`. With branch/docs publishing, it is `docs/cml/lab-inventory/index.html`. For a custom build, copy the static runtime files into `cml/lab-inventory/` inside the existing build output. For a generated site, keep the source workbook and Python script in the repository even if the build publishes only runtime files.
-3. Runtime files are `index.html`, `style.css`, `app.js`, `qr.js`, and `catalog.js`. They use relative paths and have no external runtime dependencies. A nested project needs no additional DNS record.
+3. Runtime files are `index.html`, `style.css`, `app.js`, `workbook.js`, `qr.js`, and `catalog.js`. They use relative paths and have no external runtime dependencies. A nested project needs no additional DNS record.
 4. Add a project link from the portfolio's existing projects list to `/cml/lab-inventory/`. Suggested entry: **CML Lab Inventory — Python and Excel prototype for tracing manufacturing tools and stock bins with phone-scannable labels.**
 5. Commit to a feature branch, inspect the diff, and merge to the existing publishing branch. Verify the Pages deployment, visit the exact target URL on a phone, and generate a **fresh** test label there. Old locally generated labels still point to the host used when they were made.
 6. Check one individual tool and one stock bin. Print both at full size using the actual roll, scan with the Camera app on a second phone, compare the displayed item name and printed ID, and verify the downloaded PNG can be reprinted. Record the outcome before making performance claims in a portfolio.
@@ -31,7 +33,7 @@ A phone-first manufacturing inventory and QR label pilot. A labmate selects a sy
 ## Move the project to the lab's shared web page
 
 1. **Agree on ownership and the durable URL.** Identify a lab maintainer, the university web contact, and the Teams channel that owns the workbook. Ask whether the lab page accepts static files, offers an HTTPS Python app host, or allows only a link to an approved service. If it is a CMS or Teams/SharePoint page, add a navigation link there and run the app on an approved host. Choose a short permanent address before bulk printing.
-2. **Move a copy of the pilot first.** Create a test subdirectory at the destination, copy the five runtime files together, and open the destination URL with its trailing slash. Generate and scan a fresh label there. Relative assets and QR links use that site's address automatically. Validate with a real phone on the target network.
+2. **Move a copy of the pilot first.** Create a test subdirectory at the destination, copy the six runtime files together, and open the destination URL with its trailing slash. Generate and scan a fresh label there. Relative assets and QR links use that site's address automatically. Validate with a real phone on the target network.
 3. **Prepare the private workbook.** Create a separate lab-owned workbook in a Teams channel and assign the lab group access. Add named tables for inventory, field definitions and choices, item details, links, and activity. Preserve the printed ID separately from an immutable lookup key. Use synthetic test records first. Keep the real workbook, exported catalog, purchase details, and credentials out of the public repository and Pages build.
 4. **Implement the shared Python service.** Add institutional Microsoft sign-in, delegated Graph access to the configured workbook, scan-to-register and edit forms, reusable categories, stock adjustments, and verification history. Configure the exact HTTPS sign-in callback for staging and production with the Microsoft 365 administrator. Store settings and secrets on the host. Confirm both the app and the workbook enforce lab-group access. The static pilot does not implement these services.
 5. **Test collaboration and recovery.** With two authorized lab accounts, check that one registers an item and the other can retrieve it by scan, see newly added category choices, change its location, and update stock. Test sign-in returning to the scanned record, concurrent edits, repeated submissions, unavailable Excel, and an unauthorized visitor. Test workbook backup and restore on a copy.
@@ -46,7 +48,8 @@ A phone-first manufacturing inventory and QR label pilot. A labmate selects a sy
 | `demo-inventory.xlsx` | Editable sample records |
 | `catalog.js` | Generated sample data for static hosting |
 | `qr.js` | Browser QR encoder, byte mode, QR versions 1–5, error correction L |
-| `app.js` | Search, ID generation, label drawing, download, copy, and scan routing |
+| `app.js` | Record editing, browser storage, search, label drawing, and scan routing |
+| `workbook.js` | Excel snapshot export |
 | `index.html`, `style.css` | Mobile interface and portfolio project notes |
 
 ## Evaluation for a manufacturing engineering portfolio
